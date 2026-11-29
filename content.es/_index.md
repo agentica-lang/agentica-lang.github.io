@@ -1,13 +1,13 @@
 ---
 title: Agentica
-description: Agentica es Ruby con tipos estáticos. Sintaxis parecida a Ruby, comprobada antes de ejecutar, con valores inmutables.
+description: Agentica es un lenguaje con tipos estáticos para agentes de IA y humanos, comprobado antes de ejecutar, con valores inmutables.
 search: false
-source_hash: "db7c435227ae"
+source_hash: "7a47a82068a1"
 ---
 
-# Agentica: Ruby con tipos estáticos {#agentica-ruby-with-static-types}
+# Agentica: tipos estáticos para agentes de IA y humanos {#agentica-static-types-for-ai-agents-and-humans}
 
-Agentica es un lenguaje de programación con tipos estáticos y sintaxis parecida a Ruby. Cada programa se comprueba antes de ejecutarse, y los valores nunca cambian en su lugar. Las tareas se ejecutan en paralelo en varios núcleos. Trae HTTP, TLS y WebSockets, paquetes y módulos nativos en C, todo en un solo binario, `agentica`.
+Agentica es un lenguaje de programación con tipos estáticos para agentes de IA y humanos. Cada programa se comprueba antes de ejecutarse, y los valores nunca cambian en su lugar. Las tareas se ejecutan en paralelo en varios núcleos. Trae HTTP, TLS y WebSockets, paquetes y módulos nativos en C, todo en un solo binario, `agentica`.
 
 ```agentica
 struct Book
