@@ -2,7 +2,7 @@
 title: Agentica 0.40.0
 description: Agentica 0.40.0 brings pipes over several lines, package modules in a src/ folder, a test time limit flag, and the file, enum and Float32 work of its two betas.
 date: 2026-11-30T20:52:52Z
-draft: true
+draft: false
 tags: [release]
 ---
 
