@@ -1,6 +1,6 @@
 ---
 title: agc-redis-s, a Redis-compatible server in Agentica, measured against Redis
-description: agc-redis-s answers about 60% of the requests of Redis without a pipeline and 18 to 36% with one. What profiling it found, and the two changes to the Agentica VM it led to.
+description: agc-redis-s answers about 60% of the requests of Redis, 18 to 36% when pipelined. What profiling it found, and the two VM changes it led to.
 date: 2026-12-02T07:30:00Z
 draft: false
 tags: [performance, benchmark]
