@@ -79,6 +79,6 @@ Every lossy UTF-8 decode now follows the same rule as Python: one replacement pe
 - `CHECK-UNUSED-VARIABLE` no longer fires on `count = try step(count)` or `count = step(count).unwrap!` in a loop.
 - The documentation moved to [agentica-lang.com/agentica](https://www.agentica-lang.com/agentica/); old links redirect.
 
-Also on the blog: [A Campfire port in Agentica, measured against Go](https://www.agentica-lang.com/blog/campfire-faster-than-go/).
+Also on the blog: [A Campfire port in Agentica, measured against Go](https://www.agentica-lang.com/blog/campfire-measured-against-go/).
 
 To install or upgrade, see [getting started](https://www.agentica-lang.com/agentica/getting-started/). The archives for Linux, macOS and Windows are on the [0.34.0 release page](https://github.com/agentica-lang/agentica/releases/tag/0.34.0).
