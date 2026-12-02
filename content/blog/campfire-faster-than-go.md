@@ -39,7 +39,7 @@ Requests per second, higher is better. The p99 is the range of the 99th percenti
 | sidebar | 11261.5 | 11068.7 | 98% | 5.3–5.4 ms | 3.3 ms |
 | search | 11242.8 | 9996.7 | 89% | 5.2–5.6 ms | 3.4 ms |
 
-Across the 3 rounds, Go's requests per second on these pages moved by up to 3% (search: 11033 to 11373), and the port's by up to 5% (messages_page: 10124 to 10634). So room_show and messages_page are a small lead for the port, sidebar is a tie, and Go is ahead on search.
+Across the 3 rounds, Go's requests per second on these pages moved by up to 3% (search: 11033 to 11373), and the port's by up to 5% (messages_page: 10124 to 10634). So room_show is a small lead for the port, messages_page and sidebar are within the spread of the rounds, and Go is ahead on search.
 
 `room_show` is the page of a room with its last messages, `messages_page` the older messages, `sidebar` the list of rooms, and `search` a search for one word. No response of any route failed its check, and no request failed.
 
@@ -53,7 +53,7 @@ The rebuilt Go port is much faster than in the run of 2026-11-17: 37 to 44% more
 
 ## What changed in the Agentica port
 
-The Agentica numbers can be compared with the first run, since nothing about the port's image changed except the app and Agentica. From Agentica 0.34.0 and the app at `bc8f983` to Agentica 0.40.0 and the app at `271d913`:
+The Agentica numbers can be compared with the first run, with care: the app, Agentica, Bond and agentica-db changed, and the image was built again on newer Debian packages, as Go's was. The pages and the stylesheet are also a little larger than in the first run (room page: 25.9 KB then, 27.3 KB now). From Agentica 0.34.0 and the app at `bc8f983` to Agentica 0.40.0 and the app at `271d913`:
 
 | Route | 2026-11-17 | 2026-12-02 | Change |
 |---|---:|---:|---:|
@@ -67,23 +67,23 @@ The Agentica numbers can be compared with the first run, since nothing about the
 
 The two file routes changed most, from one pull request made after a profile of them, [agentica-campfire#186](https://github.com/agentica-lang/agentica-campfire/pull/186), on [Bond 0.15.0](https://github.com/agentica-lang/bond/blob/main/CHANGELOG.md):
 
-- **Files under `/assets` are sent before the filters.** `Bond.static(..., early: true)` answers a request for a file of the folder before the filters and the router run: no session, no sign-in check, no CSRF filter for a stylesheet. A missing file still goes through them. [agentica-campfire#188](https://github.com/agentica-lang/agentica-campfire/pull/188) has the spec that pins it. Bond 0.15.0 also keeps the headers of a file that has not changed, so a repeat request does not build them again. This is the +49% of `static_css`.
-- **A memo of verified avatar links.** An avatar link carries a Rails `signed_id` token, which the port checked with an HMAC on every request. It now keeps the tokens that verified, up to 4096, and only those without an expiry, so a repeat skips the HMAC, the base64 and the JSON. The sign-in filter and the read of the file still run on each request, so the gain is smaller: +10%.
+- **Files under `/assets` are sent before the filters.** `Bond.static(..., early: true)` answers a request for a file of the folder before the filters and the router run: no session, no sign-in check, no CSRF filter for a stylesheet. A missing file still goes through them. [agentica-campfire#188](https://github.com/agentica-lang/agentica-campfire/pull/188) has the spec that pins it. Bond 0.15.0 also keeps the headers of a file that has not changed, so a repeat request does not build them again. We think this is the main cause of the +49% of `static_css`, but the benchmark did not run between this change and this run.
+- **A memo of verified avatar links.** An avatar link carries a Rails `signed_id` token, which the port checked with an HMAC on every request. It now keeps the tokens that verified, up to 4096, and only those without an expiry, so a repeat skips the HMAC, the base64 and the JSON. The sign-in filter and the read of the file still run on each request, which would explain why `avatar` gained less: +10%, again with no run in between to isolate it.
 
-The pages rose by 4 to 6%. The app and Agentica both changed in that time (Agentica 0.35.0 to 0.40.0 came out between the runs), and we did not measure each change, so we cannot say how much of that is Agentica. Since [agentica-campfire#201](https://github.com/agentica-lang/agentica-campfire/pull/201), the image builds the stylesheet and the script itself instead of taking committed files. [agentica-campfire#206](https://github.com/agentica-lang/agentica-campfire/pull/206) moved the port to Agentica 0.40.0 for this run.
+The pages rose by 4 to 6%. The app and Agentica both changed in that time (Agentica 0.34.1 to 0.40.0 came out between the runs), and we did not measure each change, so we cannot say how much of that is Agentica. Since [agentica-campfire#201](https://github.com/agentica-lang/agentica-campfire/pull/201), the image builds the stylesheet and the script itself instead of taking committed files. [agentica-campfire#206](https://github.com/agentica-lang/agentica-campfire/pull/206) moved the port to Agentica 0.40.0 for this run.
 
 ## Where Go is ahead
 
 Go serves files much faster, and it is ahead on search:
 
 - `avatar`, a person's picture: Go 36368.3, Agentica 8791.1 (24% of Go). The p99 is 1.8–1.9 ms for Go and 3.9 ms for the port. For each picture the port still runs the sign-in filter, with its read of the database version, and reads the file from disk. We did not profile Go's side.
-- `static_css`, a stylesheet: Go 46072.6, Agentica 28285.4 (61% of Go). The two apps send different files: the port's stylesheet is 4.1 KB gzipped, Go's is 0.7 KB.
+- `static_css`, a stylesheet: Go 46072.6, Agentica 28285.4 (61% of Go). The two apps send different files: on the wire the port's stylesheet is 4.1 KB, gzipped, and Go's is 0.7 KB.
 - `search`: Go 11242.8, Agentica 9996.7 (89% of Go), with both apps steady across the rounds.
 
 The port is ahead on the two other routes of the run:
 
 - `up`, the health check: Go 22345.9, Agentica 23665.7 (106% of Go).
-- `post_message`, posting a message: Go 332.7, Agentica 475.3 (143% of Go). Do not read much into this one. The rounds spread very wide: Go posted 182.9 to 371.1 messages per second and the port 412.5 to 738.1. The p99 was 163–823 ms for Go and 549–2183 ms for the port, so the port's slowest posts waited longer. Every post was checked in the database afterwards. Both apps posted about a third of what they posted on 2026-11-17 (Go 1024.0, the port 1255.4). Writes on this mini PC depend on its one disk, and this run's disk was much slower than that day's.
+- `post_message`, posting a message: Go 332.7, Agentica 475.3 (143% of Go). Do not read much into this one. The rounds spread very wide: Go posted 182.9 to 371.1 messages per second and the port 412.5 to 738.1. The p99 was 163–823 ms for Go and 549–2183 ms for the port, so the port's slowest posts waited longer. Every post was checked in the database afterwards. Both apps posted about a third of what they posted on 2026-11-17 (Go 1024.0, the port 1255.4). Writes on this mini PC depend on its one disk; we think the disk was slower on this day, but we did not measure it.
 
 ## Why the pages are fast
 
@@ -118,7 +118,7 @@ The first version of this post. Run `20261117-180015-7`, then run `20261117-1809
 | sidebar | 8068.0 | 10426.4 | 129% | 6.5–7.1 ms | 3.5–3.7 ms |
 | search | 8187.4 | 9552.0 | 117% | 6.6–6.8 ms | 3.4–3.8 ms |
 
-Across those rounds, Go's requests per second moved by up to 8% (room_show: 6584 to 7134), and the port's by up to 3%. On the other routes (second run): `avatar` Go 21404.6, Agentica 7963.5 (37%); `static_css` Go 25526.0, Agentica 18948.8 (74%); `up` Go 14130.5, Agentica 22411.4 (159%); `post_message` Go 1024.0, Agentica 1255.4 (123%). In the first run of that day Go's file numbers were low and spread wide (avatar: 18212 to 21248), and Go posted only 634.4. Go was ahead on writes in the run of 2026-11-07, on Agentica 0.26.1: 1135.3 posts per second against the port's 906.6.
+Across those rounds, Go's requests per second moved by up to 8% (room_show: 6584 to 7134), and the port's by up to 3%. On the other routes: `avatar` Go 21404.6, Agentica 7963.5 (37%); `static_css` Go 25526.0, Agentica 18948.8 (74%); `post_message` Go 1024.0, Agentica 1255.4 (123%), from the second run; `up` Go 14130.5, Agentica 22411.4 (159%), from the first. In the first run of that day Go's file numbers were low and spread wide (avatar: 18212 to 21248), and Go posted only 634.4. Go was ahead on writes in the run of 2026-11-07, on Agentica 0.26.1: 1135.3 posts per second against the port's 906.6.
 
 ## Limits
 
