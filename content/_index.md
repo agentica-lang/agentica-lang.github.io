@@ -61,7 +61,7 @@ expected Int, found String
 - **Values never change in place.** A function cannot change the list or the struct you pass it.
 - **Small on purpose.** There are few rules, so people and AI agents can write, read and fix programs with few surprises.
 - **One binary.** `agentica` runs, checks, formats and tests programs, has HTTP, TLS, WebSockets and packages built in, and needs no other library.
-- **Tasks on several cores.** How fast is it? See [a Campfire port measured against Go](/blog/campfire-faster-than-go/).
+- **Tasks on several cores.** How fast is it? See [a Campfire port measured against Go](/blog/campfire-measured-against-go/).
 
 ## Install
 

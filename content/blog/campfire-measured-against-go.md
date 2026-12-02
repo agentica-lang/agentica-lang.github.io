@@ -4,6 +4,7 @@ description: An Agentica port of Campfire is on par with Go on the chat pages of
 date: 2026-11-17T14:12:22Z
 lastmod: 2026-12-02T12:00:00Z
 draft: false
+aliases: [/blog/campfire-faster-than-go/]
 tags: [performance, benchmark, bond, agentica-db, web]
 ---
 

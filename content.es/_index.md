@@ -2,7 +2,7 @@
 title: Agentica
 description: Agentica es un lenguaje con tipos estáticos para agentes de IA y humanos, comprobado antes de ejecutar, con valores inmutables.
 search: false
-source_hash: "7a47a82068a1"
+source_hash: "a1bd6b9cb0b4"
 ---
 
 # Agentica: tipos estáticos para agentes de IA y humanos {#agentica-static-types-for-ai-agents-and-humans}
@@ -62,7 +62,7 @@ expected Int, found String
 - **Los valores nunca cambian en su lugar.** Una función no puede cambiar la lista ni la estructura que le pasas.
 - **Pequeño a propósito.** Hay pocas reglas, para que personas y agentes de IA puedan escribir, leer y corregir programas con pocas sorpresas.
 - **Un solo binario.** `agentica` ejecuta, comprueba, formatea y prueba programas. Trae HTTP, TLS, WebSockets y paquetes integrados, y no necesita otra biblioteca.
-- **Tareas en varios núcleos.** ¿Qué tan rápido es? Mira [una adaptación de Campfire medida frente a Go](/blog/campfire-faster-than-go/).
+- **Tareas en varios núcleos.** ¿Qué tan rápido es? Mira [una adaptación de Campfire medida frente a Go](/blog/campfire-measured-against-go/).
 
 ## Instalar {#install}
 
