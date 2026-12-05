@@ -56,7 +56,7 @@ agentica src/server.agc --model <model-dir> --backend xla --weights fp8 \
   --split 2 --max-active 64 --max-batch 64 --warm-context 512 --max-pending 64
 ```
 
-The lane-off run was the same server with `AGENTICA_ML_LANE=0`. Each request had a prompt of about 64 tokens and asked for up to 128 new tokens, with greedy decoding. A load script started all clients together and took the token counts from the server's usage.
+The lane-off run was the same server with `AGENTICA_ML_LANE=0`. Each request had the same one-paragraph prompt (47 words) and asked for up to 128 new tokens, with greedy decoding. A load script started all clients together and took the token counts from the server's usage.
 
 A streamed text chunk stands in for a token. A chunk can hold zero or several tokens, so the chunk gap, the time between chunks, is a proxy for the time between tokens. TTFT is the time to the first text chunk, a proxy for the time to the first token.
 
