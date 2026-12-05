@@ -1,6 +1,6 @@
 ---
 title: Faster decode per client for Qwen3-8B on AWS Inferentia2, in Agentica
-description: Qwen3-8B on one Inferentia2 chip, with FP8 weights and a decode lane: 37 tokens per second for one client, 799 in total at 64 clients.
+description: "Qwen3-8B on one Inferentia2 chip, with FP8 weights and a decode lane: 37 tokens per second for one client, 799 in total at 64 clients."
 date: 2026-12-05T19:00:00Z
 draft: false
 tags: [performance, ml, aws, inferentia]
