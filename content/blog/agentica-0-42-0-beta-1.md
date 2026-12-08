@@ -70,7 +70,7 @@ end
 def handle(count: Int, msg: Msg) -> Actor.Step[Int]
   case msg
     Msg.Slow(reply) ->
-      Task.sleep(100)
+      Task.sleep(500)
       puts("reply sent: #{Actor.reply(reply, count)}")
       Actor.continue(count)
   end
@@ -79,7 +79,7 @@ end
 def main() -> Void
   actor = Actor.start(Actor.Behaviour(init: -> { 7 }, handle: &handle))
   puts(Actor.call(actor.address, 20) do |reply| Msg.Slow(reply) end)
-  Task.sleep(200)
+  Task.sleep(600)
   puts(Actor.stop(actor, 1000))
 end
 ```
@@ -127,7 +127,7 @@ ok()
 
 ### `Task.monitor` returns a `Ref`
 
-`Task.monitor` now returns a `Ref`. `Task.demonitor(ref)` removes that monitor, and it gives `false` when nothing is left to remove. `task.alive?` tells whether a task has ended, and it does not wait.
+`Task.monitor` now returns a `Ref`. `Task.demonitor(ref)` removes that monitor, and it gives `false` when nothing is left to remove. `task.alive?` tells whether a task has not ended yet, and it does not wait.
 
 ```agentica
 def wait_for(go: Channel[Int]) -> Int = go.recv(5000).unwrap!
@@ -156,7 +156,32 @@ false
 
 ### Smaller monitors
 
-A pending `Task.monitor` notice takes about 2 KB now, down from about 14 KB, because a task starts with a small stack that grows as it calls deeper. On one Linux x86_64 machine, a program that started 20,000 tasks, each sleeping for 300 ms, monitored each one into one channel and received all 20,000 notices. It peaked at 80 to 100 MB of resident memory with 0.42.0-beta.1 and at 460 to 600 MB with 0.41.0 (two runs each).
+A pending `Task.monitor` notice takes about 2 KB now, down from about 14 KB, because a task starts with a small stack that grows as it calls deeper. On one Linux x86_64 machine, a program that started 20,000 tasks, each sleeping for 300 ms, monitored each one into one channel and received all 20,000 notices. It peaked at 80 to 100 MB of resident memory with 0.42.0-beta.1 and at 460 to 600 MB with 0.41.0 (two runs each). The program is this one; run it with `/usr/bin/time -f "%M KB"` to read the peak:
+
+```agentica
+def nap() -> Int
+  Task.sleep(300)
+  1
+end
+
+def main() -> Void
+  downs: Channel[TaskDown] = Channel.new(20000)
+  for _ in 1..20000
+    task = Task.spawn(&nap)
+    Task.monitor(task, downs) do |down| down end
+  end
+  seen = 0
+  for _ in 1..20000
+    _ = downs.recv(5000).unwrap!
+    seen = seen + 1
+  end
+  puts(seen)
+end
+```
+
+```output
+20000
+```
 
 ### `OpenSSL.PKey` signatures and key agreement
 
@@ -209,7 +234,7 @@ The beta also has ECDSA P-256 signatures, RSA signatures (PKCS#1 v1.5 and PSS), 
 ## Also
 
 - `Task.trap_exit(channel) do |down| ... end` sends the end of a linked task as a `TaskDown` message, and `Task.link` and `Task.unlink` link two running tasks.
-- `agentica doc DIR` writes a linked Markdown page for each module of a folder.
+- `agentica doc DIR` writes a Markdown page for each module of a folder.
 - `JSON.decode(source, T, strict: true)` refuses an unknown key and gives its key path.
 - `s.each_char` and `s.chars` visit or list the characters of a String.
 - `agentica repl` is faster: an entry after a few hundred `def`s takes about a third of the time.
