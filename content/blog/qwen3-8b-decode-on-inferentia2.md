@@ -128,11 +128,6 @@ Limits of the draft runs:
 
 Reading the weights alone sets a floor of about 10 ms per token, which is about 100 tokens per second for one client. At 37 tokens per second we are at about 37% of that bandwidth.
 
-The next steps:
+For now, the single-stream speed work stops here: about 40 tokens per second for one client is enough for our use. The ideas we did not take further are a cheaper draft round (the draft's guesses as one program, not one step each), the verify step's wider KV cache ([issue 627](https://github.com/agentica-lang/ml/issues/627), closed as not planned), FP8 times FP8 matrix products ([issue 604](https://github.com/agentica-lang/ml/issues/604)), admitting a new client without a drain, and NKI kernels.
 
-- FP8 times FP8 matrix products, as an opt-in ([pull request 609](https://github.com/agentica-lang/ml/pull/609), tracked by [issue 604](https://github.com/agentica-lang/ml/issues/604)).
-- Admitting a new client without a drain, with a small scatter step instead.
-- A cheaper draft round: the draft's guesses run as one program, not one step each. The draft work is tracked in [issue 603](https://github.com/agentica-lang/ml/issues/603).
-- [Issue 627](https://github.com/agentica-lang/ml/issues/627): the verify step's wider KV cache.
-- Starting a new node from the compiled-program store. The store holds 380 compiled modules, but a start from it has not been checked yet.
-- NKI kernels, and more chips.
+The next work on the chip is a mixture-of-experts model, Qwen3-30B-A3B ([issue 628](https://github.com/agentica-lang/ml/issues/628)), and starting a new node from the compiled-program store. The store holds 380 compiled modules, but a start from it has not been checked yet.
