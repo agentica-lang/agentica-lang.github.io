@@ -74,7 +74,7 @@ The "per client" column is the median over the clients of one run.
 
 With the lane on, the total is 21% to 34% higher. Each client gets 24% to 40% more tokens per second. At one client the chunk gap fell by 6.5 ms.
 
-The two steps add up against the BF16 start. At one client, 25.8 became 37.1 tokens per second, which is 44% more. At 64 clients, the total went from 477 to 799, which is about 67% more. The FP8 step alone gave 23% at one client. The lane gave 17% more over that FP8 run (31.7 to 37.1), and 24% over the lane-off run of the same server (30.0 to 37.1). The BF16 and FP8 numbers come from the earlier run in pull request 608, before the lane, and were not run again.
+The two steps add up against the BF16 start. At one client, 25.8 became 37.1 tokens per second, which is 44% more. At 64 clients, the total went from 477 to 799, which is about 67% more. The FP8 step alone gave 23% at one client. The lane gave 17% more over that FP8 run (31.7 to 37.1), and 24% over the lane-off run of the same server (30.0 to 37.1). The BF16 and FP8 numbers come from the earlier run in pull request 608, before the lane, and were not run again. A third step, a draft model, follows below.
 
 Some spread between runs is measured. Earlier lane-on runs of the same server, before the `--max-pending` flag, gave 37.37 and 37.08 tokens per second at one client, about 1% apart. At 8 clients they gave 241.7 and 237.5, about 2% apart. The earlier FP8 rounds in the profile ranged from 29.4 to 31.7 tokens per second at one client, about 7%. The 32-client and 64-client figures rest on one run each.
 
@@ -128,6 +128,8 @@ Limits of the draft runs:
 
 Reading the weights alone sets a floor of about 10 ms per token, which is about 100 tokens per second for one client. At 37 tokens per second we are at about 37% of that bandwidth.
 
-For now, the single-stream speed work stops here: about 40 tokens per second for one client is enough for our use. The ideas we did not take further are a cheaper draft round (the draft's guesses as one program, not one step each), the verify step's wider KV cache ([issue 627](https://github.com/agentica-lang/ml/issues/627), closed as not planned), FP8 times FP8 matrix products ([issue 604](https://github.com/agentica-lang/ml/issues/604)), admitting a new client without a drain, and NKI kernels.
+For now, the single-stream speed work stops here: about 40 tokens per second for one client is enough for our use. The ideas we did not take further are a cheaper draft round (the draft's guesses as one program, not one step each), the verify step's wider KV cache ([issue 627](https://github.com/agentica-lang/ml/issues/627), closed as not planned), admitting a new client without a drain, and NKI kernels.
+
+FP8 times FP8 matrix products stay an opt-in ([pull request 609](https://github.com/agentica-lang/ml/pull/609)), not the default.
 
 The next work on the chip is a mixture-of-experts model, Qwen3-30B-A3B ([issue 628](https://github.com/agentica-lang/ml/issues/628)), and starting a new node from the compiled-program store. The store holds 380 compiled modules, but a start from it has not been checked yet.
