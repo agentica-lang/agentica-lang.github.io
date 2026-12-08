@@ -66,6 +66,6 @@ bin/agentica --version
 
 The macOS arm64 archive is not in this beta yet: GitHub had no runners for that job, and it will be added. The archives for Linux x86-64, Linux arm64, macOS x86-64 and Windows x86-64 are there.
 
-These packages have releases for this beta: [http-client 0.9.0](https://github.com/agentica-lang/packages/releases/tag/http-client-0.9.0), [telemetry 0.3.0](https://github.com/agentica-lang/packages/releases/tag/telemetry-0.3.0), [mcp 0.5.0](https://github.com/agentica-lang/packages/releases/tag/mcp-0.5.0), [bond-channels 0.8.0](https://github.com/agentica-lang/packages/releases/tag/bond-channels-0.8.0) and [cluster 0.5.0](https://github.com/agentica-lang/packages/releases/tag/cluster-0.5.0).
+These packages have releases for this beta: [http-client 0.9.0](https://github.com/agentica-lang/packages/releases/tag/http-client-0.9.0), [telemetry 0.3.0](https://github.com/agentica-lang/packages/releases/tag/telemetry-0.3.0), [mcp 0.5.0](https://github.com/agentica-lang/packages/releases/tag/mcp-0.5.0), [bond-channels 0.8.0](https://github.com/agentica-lang/packages/releases/tag/bond-channels-0.8.0), [cluster 0.5.0](https://github.com/agentica-lang/packages/releases/tag/cluster-0.5.0) and [stream 0.2.0](https://github.com/agentica-lang/packages/releases/tag/stream-0.2.0).
 
 If something breaks, [open an issue](https://github.com/agentica-lang/agentica/issues).
