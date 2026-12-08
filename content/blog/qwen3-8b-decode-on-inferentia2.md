@@ -1,14 +1,17 @@
 ---
 title: Faster decode per client for Qwen3-8B on AWS Inferentia2, in Agentica
-description: "Qwen3-8B on one Inferentia2 chip, with FP8 weights and a decode lane: 37 tokens per second for one client, 799 in total at 64 clients."
+description: "Qwen3-8B on one Inferentia2 chip: up to 45 tokens per second for one client with a draft model, and 799 in total at 64 clients without one."
 date: 2026-12-05T19:00:00Z
+lastmod: 2026-12-08T09:00:00Z
 draft: false
 tags: [performance, ml, aws, inferentia]
 ---
 
+*Updated 2026-12-08: speculative decoding results.*
+
 This post is about how fast one client gets its tokens from a language model. Decode is the step that makes one new token for each sequence. A client is one stream of requests. We ran Qwen3-8B on one `inf2.8xlarge` instance, with the [ml library](https://github.com/agentica-lang/ml) of [Agentica](https://www.agentica-lang.com/agentica/). The instance has one Inferentia2 chip. The chip has 2 NeuronCores, which are its compute cores, and 820 GB/s of memory bandwidth, as [the Neuron architecture guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html) states. The model runs split over both cores, through XLA, the compiler, and PJRT, the runtime API that runs its programs. The compiler is neuronx-cc 2.29.
 
-The work went in two steps: FP8 weights, then a decode lane that keeps steps in flight. This post shows the numbers, how the time was split, and what is still open. Each row of a table is one run, except where the text says otherwise.
+The work went in three steps: FP8 weights, then a decode lane that keeps steps in flight, then a small draft model that guesses tokens ahead. This post shows the numbers, how the time was split, and what is still open. Each row of a table is one run, except where the text says otherwise.
 
 ## Where the time goes
 
@@ -75,6 +78,43 @@ The two steps add up against the BF16 start. At one client, 25.8 became 37.1 tok
 
 Some spread between runs is measured. Earlier lane-on runs of the same server, before the `--max-pending` flag, gave 37.37 and 37.08 tokens per second at one client, about 1% apart. At 8 clients they gave 241.7 and 237.5, about 2% apart. The earlier FP8 rounds in the profile ranged from 29.4 to 31.7 tokens per second at one client, about 7%. The 32-client and 64-client figures rest on one run each.
 
+## Step 3: speculative decoding with a draft model
+
+Speculative decoding makes one client faster. A small model, the draft, guesses the next few tokens. The big model, the target, then checks all the guesses in one step, the verify step. The guesses that match what the target would pick are kept, so one target step can give several tokens. The draft is Qwen3-0.6B, with 0.6 billion parameters, against 8 billion for the target. The accept rate is the share of the draft's guesses that the target keeps. Over the four measurements below it was about 0.58.
+
+[Pull request 623](https://github.com/agentica-lang/ml/pull/623) refactored the cache of each sequence, in `kv_cache.agc`. [Pull request 624](https://github.com/agentica-lang/ml/pull/624) made a draft round compile nothing once warm, and [pull request 625](https://github.com/agentica-lang/ml/pull/625) warms only the programs a draft round can use. Warm-up is the compile of the programs before the first request. [Pull request 626](https://github.com/agentica-lang/ml/pull/626) made the draft work with `--split 2`, with the draft on the first core.
+
+The first run used one NeuronCore, with no split. It is not comparable to the split runs. The server had 2 slots, a warm-up context of 256 tokens, and the FP8 draft.
+
+| Load | Without draft | With draft | Ratio |
+|---|---:|---:|---:|
+| prose, 1 client | 16.0 | 30.3–31.2 | 1.9× |
+| code, 1 client | 16.0 | 35.3 | 2.2× |
+| prose or code, 2 clients | 19.5 | 19.5 | 1.0× |
+
+At one client the draft gave 1.9 to 2.2 times the speed, and with greedy decoding the text was the same as the target alone. Only 2 slots fit. With 8 slots and a warm-up context of 512, the start failed: the HBM, the memory of the chip, reached about 17 GB on the core while the verify programs loaded.
+
+The second run split the target over both cores, as in the rest of this post. The draft ran on core 0. The table gives the median client rate (p50). "S" is the split server without a draft. "D" is the split server with the draft.
+
+| Load | S, no draft | D, BF16 draft | D, FP8 draft |
+|---|---:|---:|---:|
+| prose, 1 client | 37.9 | 40.9 | 42.0 |
+| code, 1 client | 37.6 | 43.1 | 44.9 |
+| 2 clients | 34.4–34.7 | 33.7–34.3 | – |
+| 4 clients | 33.8–34.4 | 33.4–33.7 | – |
+
+At one client, D was 1.08 to 1.19 times S. The 8 slots at a warm-up context of 512 loaded at once. The HBM peak was 9.1 GB on core 0 and 7.5 GB on core 1. No program was compiled while serving, no request failed, and the greedy text was the same as S. The accept rate was 0.57 for prose and 0.60 for code.
+
+A draft step is not cheap next to a split target step. A draft step took 9 to 10 ms on core 0, with BF16 or FP8 weights. A split target step took 26 ms, so a draft step cost about a third of one. On one core the target step took 62 ms. The draft cost was small next to that, which is why the one-core gain was bigger. The verify step took 32 ms, against 26 ms for a plain step. That is 23% more. Part of it is [issue 627](https://github.com/agentica-lang/ml/issues/627): the verify step widens the BF16 KV cache to F32.
+
+Limits of the draft runs:
+
+- **The draft pauses at 2 or more clients.** So the gain is for one client only. It helps single-stream latency, not total throughput. It stays opt-in, with `--draft-weights fp8`, and is not the default.
+- **The runs cover 1, 2 and 4 clients.** No run had 8 or 64 clients with the draft.
+- **At 4 clients the text can change between runs.** On the code prompt, the split server without a draft gave two different texts from run to run. The draft is paused at 4 clients, so it is not the cause.
+- **The start is slow.** A cold start took 25 minutes with the draft, against 11 minutes without it. With a warm compile cache it took 8.4 minutes.
+- **The two runs used different ml commits.** Neither is the commit of the table above.
+
 ## Limits
 
 - **BF16 cannot be measured again yet.** The Neuron kernel log shows HBM allocation failures during warm-up. A 64 MiB contiguous scratchpad could not be placed at an offset of about 15.9 GB. The same failure happens with the lane off. On the CPU plugin, warm-up runs several jobs at once, and the slot jobs make their own caches, so the peak of live device memory roughly doubles. We think this is the likely cause, but it is not confirmed on Neuron. We are working on it.
@@ -92,5 +132,7 @@ The next steps:
 
 - FP8 times FP8 matrix products, as an opt-in ([pull request 609](https://github.com/agentica-lang/ml/pull/609), tracked by [issue 604](https://github.com/agentica-lang/ml/issues/604)).
 - Admitting a new client without a drain, with a small scatter step instead.
-- Speculative decoding with a small draft model ([issue 603](https://github.com/agentica-lang/ml/issues/603)).
+- A cheaper draft round: the draft's guesses run as one program, not one step each. The draft work is tracked in [issue 603](https://github.com/agentica-lang/ml/issues/603).
+- [Issue 627](https://github.com/agentica-lang/ml/issues/627): the verify step's wider KV cache.
+- Starting a new node from the compiled-program store. The store holds 380 compiled modules, but a start from it has not been checked yet.
 - NKI kernels, and more chips.
