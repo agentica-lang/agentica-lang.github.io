@@ -1,7 +1,7 @@
 ---
 title: Young memory in the Agentica VM, measured
 description: The Agentica VM can now give each task its own young memory, a nursery, in front of the garbage collector. How it works, what it costs, what we dropped, and numbers with it off and on. It is still off by default.
-date: 2026-12-10T22:30:00Z
+date: 2026-12-10T22:01:00Z
 draft: false
 tags: [performance, benchmark, vm]
 ---
@@ -14,15 +14,15 @@ This post explains what the nursery is, how it works, what it costs, what we tri
 
 Most values in an Agentica program die young. Values are immutable, so a loop that updates a list, a map or a record makes a new one each time, and the old one is garbage a few steps later. Before the nursery, every value went to libgc (the Boehm collector, bdwgc), and libgc treats all values the same: it does not know which ones are young.
 
-We measured it first ([agentica#1695](https://github.com/agentica-lang/agentica/issues/1695), phase F0). A debug trace recorded each small value that a task made and ran a full collection after about 1 MiB of them, to count how many were still alive:
+We measured it first ([agentica#1695](https://github.com/agentica-lang/agentica/issues/1695)). A probe, run on one scheduler, recorded each small value a task made and ran a full collection every 128 turns (about 1 MiB for the compiler) to count how many were still alive. These are upper bounds, because libgc marks conservatively. Still alive, by bytes, at that window of 128 turns:
 
-- In a program where four tasks build and split short strings (`alloc` of [agentica#2175](https://github.com/agentica-lang/agentica/issues/2175)), 0.03% of the bytes were still alive.
-- In the compiler checking itself, 20.8% of the bytes.
-- In the data-structure benchmarks, 1 to 15%.
+- The `alloc` program of [agentica#2175](https://github.com/agentica-lang/agentica/issues/2175): 0.03%.
+- The compiler checking itself: 20.8%.
+- The programs of `benchmarks/` it ran (`maps`, `maze-bfs`, `small-values`, `store-clients`, `channel-pingpong`, `lists`, `traveling-salesman`): 0.7 to 15%.
 
 So most of what libgc collected was dead before libgc ever looked at it. Two costs came from that:
 
-- **Collections.** libgc stops all threads to mark. On the compiler checking itself, that stop-the-world time was 22.8% of the run in the baseline of [agentica#1699](https://github.com/agentica-lang/agentica/issues/1699).
+- **Collections.** libgc stops all threads to mark. On the compiler checking itself, that stop-the-world time was 22.8% of the run in the baseline of [agentica#1699](https://github.com/agentica-lang/agentica/issues/1699), on another machine and build. In this post's own runs (below) it is about 14% with `off` (1017 ms of 7428 ms) and about 6% with `all` (378 ms of 6641 ms); the stop-the-world time comes from the traced runs and the wall time from the timed ones, so the shares are approximate.
 - **The allocation lock.** Each small allocation that refills a thread's free list takes libgc's global lock. With several schedulers allocating at once, the threads wait on each other ([agentica#2175](https://github.com/agentica-lang/agentica/issues/2175)).
 
 ## How it works
@@ -43,14 +43,14 @@ The switch is the environment variable `AGENTICA_GC_YOUNG`: `off` (the default),
 
 **`--max-heap`.** A collection cannot free a chunk that sits in a pool. So when a run has a heap limit and three quarters of it are in use, a scheduler that lets a chunk go empties its pool and keeps none. The test suite has programs that must pass under a limit with `all` (300 waiting tasks under `--max-heap 128m`, eight churning tasks next to 300,000 live strings under `--max-heap 64m`).
 
-**A check mode.** A missed root or a missed escape is the bug class of this design: a value that points into a chunk that was let go and then reused. `AGENTICA_GC_YOUNG=check` (Linux and macOS) proves the rules instead of trusting them. Its chunks are memory mappings outside libgc. When a task lets them go, their pages become a mapping with no access, so any later read faults and prints which task let the chunk go and which one read it. Its mappings count against `--max-heap` like the heap. The GC stress build runs the golden tests in this mode at every turn, and a weekly job runs the VM test modules in it.
+**A check mode.** A missed root or a missed escape is the bug class of this design: a value that points into a chunk that was let go and then reused. `AGENTICA_GC_YOUNG=check` (Linux and macOS) proves the rules instead of trusting them. Its chunks are memory mappings outside libgc. When a task lets them go, their pages become a mapping with no access, so any later read faults and prints which task let the chunk go and which one read it. Its mappings count against `--max-heap` like the heap. The GC stress build, which evacuates at every turn that follows one that allocated and at each park, runs the golden tests in this mode, and a weekly job runs the VM test modules in it.
 
 ## What it costs
 
 - **Copies.** Each promoted value is copied once. For a program whose values mostly live on (a large live set), that is extra work: see `live-set` below, which is slower with `all`.
 - **Memory.** A task holds up to about 1 MiB of chunks before it is evacuated, and each scheduler keeps up to 4 MiB in its pool. Programs with many tasks take more memory than with `off` (below).
 - **Code.** Each escape site needs its barrier, and each *stepper* (the C state of a block that runs across turns: a `Lazy` terminal, `File.each_line`, `Task.map`, regex blocks, `Profile.measure`, the FFI callbacks and others) needs a hook that gives its values to the evacuation ([agentica#2219](https://github.com/agentica-lang/agentica/pull/2219)).
-- **A known gap.** A task parked under both marks keeps its chunks, usually about 64 KiB. 3000 such tasks held 320 MB of RSS before reuse, against 42 MB with `off` ([agentica#2224](https://github.com/agentica-lang/agentica/pull/2224)).
+- **A known gap.** A task parked under both marks keeps its chunks, usually about 64 KiB. In a test program of [agentica#2224](https://github.com/agentica-lang/agentica/pull/2224) (not the `waiting` program below), 3000 such tasks held 320 MB of RSS (resident memory) before reuse, against 42 MB with `off`.
 
 ## What was tried and dropped
 
@@ -81,17 +81,17 @@ Open: the last part, tuning and the decision to turn the nursery on by default. 
 | Threads | ThreadSanitizer runs clean with `all` |
 | The suite | The full test suites green with `all` as the default on Linux, macOS and Windows |
 
-The memory gate first said "at most 10% or 16 MB over `off`". The maintainer relaxed it to the form above: more memory is acceptable for the speed, as long as it stays bounded. Thousands of parked tasks next to a ping-pong are tracked but do not gate.
+The memory gate first said "at most 10% or 16 MB over `off`". The Agentica maintainer relaxed it to the form above: more memory is acceptable for the speed, as long as it stays bounded. One shape is exempt: thousands of parked tasks next to a ping-pong are tracked but do not gate.
 
 ## The numbers
 
 We built `master` before and after chunk reuse and ran each program with `off` and `all`.
 
-- **off** and **all**: built at [`f7c8277`](https://github.com/agentica-lang/agentica/commit/f7c8277ef36110aacfdf3414884711090eb1b5ff), the head of #2227, which `master` merged as `fe3840f` (the merge adds only docs and code comments).
-- **all, before reuse**: built at [`b75c598`](https://github.com/agentica-lang/agentica/commit/b75c598f9), `master` just before #2227.
-- `make AGENTICA_GC=vendored`: libgc 8.2.12 linked statically, as the release binaries do. System OpenSSL and zlib.
-- A 4-core x86 laptop-class CPU, 12 GB RAM, NVMe, Linux. The default number of schedulers (one per logical core). Nothing else ran during the runs.
-- Each program compiled once to bytecode and run with `agentica run`. 5 timed runs per mode, the modes interleaved; the tables show the median and, in brackets, the fastest and slowest run. Peak RSS is the median of the same runs. Collections and stop-the-world time are the median of 3 more runs with the `gc` trace on.
+- **off** and **all**: built at [`f7c8277`](https://github.com/agentica-lang/agentica/commit/f7c8277ef36110aacfdf3414884711090eb1b5ff), the head of #2227, which `master` merged as `fe3840f` (the merge adds only docs, code comments, a checker-list entry and a docs test; no VM code).
+- **all, before reuse** (the "before" columns): built at [`b75c598`](https://github.com/agentica-lang/agentica/commit/b75c598f9), `master` just before #2227.
+- `make AGENTICA_GC=vendored`: libgc 8.2.12 linked statically, as the release binaries do, so both builds carry the spin hint of the last section. System OpenSSL and zlib.
+- A 4-core x86 laptop-class CPU, 12 GB RAM, NVMe, Linux. 8 schedulers (the default, one per logical core). The machine was otherwise idle, but see the noise note below.
+- Each program compiled once to bytecode and run with `agentica run`. 5 timed runs per mode, the modes interleaved; the tables show the median and, in brackets, the fastest and slowest run. Peak RSS (resident memory, from `/usr/bin/time`) is the median of the same runs. Ratios use the unrounded medians. Collections and stop-the-world time are the median of 3 more runs with the `gc` trace on.
 - `self-check` is `agentica --no-cache check compiler/front_end.agc`: the compiler checks itself, and the compiler runs with the same setting. `waiting N` is N tasks that each make about 1 MB of strings and then wait on a channel (the `WAITING_TASKS` program of `tests/test_vm_multicore.py`). The rest are `benchmarks/programs` at size 1.
 
 Wall time in ms (lower is better):
@@ -155,10 +155,10 @@ The other 12 programs of `benchmarks/programs` run in under 40 ms with no collec
 What we read in them:
 
 - **Reuse is what makes the nursery pay.** Without it, `all` asked libgc for a new chunk per 32 KiB to 1 MiB, so libgc collected as often as with `off` or more, and most programs were slower or took more memory. With it, the compiler checking itself collects 11 times instead of 15, and its stop-the-world time falls from 1017 ms to 378 ms (63% less), for 11% less wall time and 16% less RSS. The gate asks for 50% less stop-the-world time; we did not count instructions, the other half of that gate.
-- **Allocation-heavy programs gain most.** `maps`, `list-build`, `maze-bfs`, `small-values` and `parallel-alloc` (four tasks allocating on several schedulers, the shape of #2175) take 22 to 53% less time, and most of them half the memory or less.
-- **Many tasks cost memory.** `waiting 300` takes 3 times the RSS of `off` (125 MB against 41 MB), `waiting 3000` almost 4 times, and `store-clients` more than 2 times (36 MB against 16 MB). That is the shape the memory gate watches. `waiting 3000` is also much faster with `all`: 11 collections instead of 217.
-- **A large live set costs time.** `live-set` keeps 200,000 entries alive while it replaces values: with `all` it copies what survives and is 30% slower, with more RSS. `list-bulk` is 21% slower. These are the cases the tuning part has to look at.
-- **Noise.** Programs under 100 ms move by several ms between runs. The `off` runs of the two builds, which run the same code with `off`, differed by 10% on `ats-writers` and by 24% on `logger-disabled` (317 ms against 240 ms; we did not look into why), so read differences of that size on short programs as noise.
+- **Allocation-heavy programs gain most.** `maps`, `list-build`, `maze-bfs`, `small-values` and `parallel-alloc` (four tasks allocating on several schedulers, the shape of #2175) take 22 to 53% less time, and all but `parallel-alloc` take about half the memory or less.
+- **Many tasks cost memory.** `waiting 300` takes 3.04 times the RSS of `off` (125 MB against 41 MB), `waiting 3000` 3.78 times, and `store-clients` 2.26 times (36 MB against 16 MB). `waiting 300` and `store-clients` are above the 2x memory gate as it is written; whether such shapes count as common is part of the open decision. The exemption above is only for thousands of parked tasks next to a ping-pong. `waiting 3000` is also much faster with `all`: 11 collections instead of 217.
+- **A large live set costs time.** `live-set` keeps 200,000 entries alive while it replaces values: with `all` it copies what survives and is 30% slower, with more RSS. `list-bulk` is 21% slower (69 against 83 ms; the ranges do not overlap, though the program is short). These are the cases the tuning part has to look at.
+- **Noise.** Programs under 100 ms move by several ms between runs. We also ran the older build with `off`, which runs the same code paths as the newer one with `off` (those runs are not in the tables). The two `off` medians differed by 10% on `ats-writers` (128 against 116 ms) and by 24% on `logger-disabled` (317 against 240 ms); we did not look into why. So read differences of that size on short programs as noise.
 
 A second, shorter run, with the machine kept quiet for it, on four of the shapes: `off` against `all` with reuse, 3 timed runs each (fastest and slowest in brackets), RSS and collections as above. It agrees with the first:
 
@@ -194,9 +194,9 @@ For "before reuse", build `b75c598` the same way. Run each mode several times, i
 
 ## A finding upstream in libgc
 
-Working on [#2175](https://github.com/agentica-lang/agentica/issues/2175), before the nursery, we found why tasks that allocate on several schedulers waited so long on libgc's allocation lock. libgc's `GC_pause()` is meant to spin a little between attempts to take the lock. Its loop body emits no instruction, so clang removes the loop, and a contended wait goes almost at once to a futex sleep and a wake-up. We reported it as [bdwgc#1021](https://github.com/bdwgc/bdwgc/issues/1021). The numbers in that issue, at 4 threads: wall time 1.78 s without a CPU spin hint and 1.20 s with one, and system time 1.09 s and 0.11 s.
+Working on [#2175](https://github.com/agentica-lang/agentica/issues/2175), before the nursery, we found why tasks that allocate on several schedulers waited so long on libgc's allocation lock. libgc's `GC_pause()` is meant to spin a little between attempts to take the lock. Its loop body emits no instruction, so clang removes the loop (gcc keeps a short one), and a contended wait goes almost at once to a futex sleep and a wake-up. We reported it as [bdwgc#1021](https://github.com/bdwgc/bdwgc/issues/1021). The numbers in that issue, at 4 threads: wall time 1.78 s without a CPU spin hint and 1.20 s with one, and system time 1.09 s and 0.11 s.
 
-We sent [bdwgc#1023](https://github.com/bdwgc/bdwgc/pull/1023), which adds a spin hint in `GC_pause()` (`pause` on x86, `isb` on aarch64). The maintainer replied on the issue, and it is up to them to merge that PR or to make an equivalent fix. Until then, the Agentica release binaries compile libgc with the same hint in a small wrapper (Agentica 0.42.1). The nursery attacks the same lock from the other side: with chunks, a task takes it once per chunk instead of once per small block.
+We sent [bdwgc#1023](https://github.com/bdwgc/bdwgc/pull/1023), which adds a spin hint in `GC_pause()` (`pause` on x86, `isb` on aarch64). libgc's maintainer replied that they would polish and commit a fix; we are grateful for the quick answer. Our PR is open for them to use or replace. Until then, the Linux and macOS release binaries of Agentica compile libgc with the same hint in a small wrapper (since 0.42.1); a source build that links the system libgc does not have it. Both `off` and `all` in the tables above have the hint. The nursery attacks the same lock from the other side: with chunks, a task takes it once per chunk instead of once per small block.
 
 ## Links
 
