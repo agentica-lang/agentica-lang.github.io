@@ -1,6 +1,6 @@
 ---
 title: Young memory in the Agentica VM, measured
-description: The Agentica VM can now give each task its own young memory, a nursery, in front of the garbage collector. How it works, what it costs, what we dropped, and numbers with it off and on. It is still off by default.
+description: The Agentica VM can give each task a young memory, a nursery, in front of the garbage collector. How it works, what it costs, and numbers. Still off by default.
 date: 2026-12-10T22:01:00Z
 draft: false
 tags: [performance, benchmark, vm]
