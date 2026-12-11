@@ -97,3 +97,44 @@
       url: https://github.com/agentica-lang/agc-tmlanguage
       description: The TextMate grammar that colors Agentica code in editors and on these sites.
       description_es: La gramática TextMate que colorea el código de Agentica en editores y en estos sitios.
+    - name: setup-agentica
+      url: https://github.com/agentica-lang/setup-agentica
+      description: "GitHub Action: install a pinned Agentica release (download with retries, sha256 check, cache)."
+      description_es: "Acción de GitHub: instala una versión fijada de Agentica (descarga con reintentos, comprobación sha256, caché)."
+- group: Runtimes
+  group_es: Entornos de ejecución
+  projects:
+    - name: agentica-micro
+      url: https://github.com/agentica-lang/agentica-micro
+      description: A small Rust VM that runs the same Agentica bytecode with reference counting instead of a GC, under WASI today and on microcontrollers such as the Pico next.
+      description_es: Una VM pequeña en Rust que ejecuta el mismo bytecode de Agentica con conteo de referencias en lugar de un GC, hoy bajo WASI y después en microcontroladores como la Pico.
+- group: Applications
+  group_es: Aplicaciones
+  projects:
+    - name: agc-kanban
+      url: https://github.com/agentica-lang/agc-kanban
+      description: A small shared Kanban board for coding agents, written in Agentica.
+      description_es: Un tablero Kanban compartido y pequeño para agentes de programación, escrito en Agentica.
+    - name: agc-redis-s
+      url: https://github.com/agentica-lang/agc-redis-s
+      description: "A Redis-compatible in-memory server written in Agentica (a subset: no persistence, no Lua)."
+      description_es: "Un servidor en memoria compatible con Redis, escrito en Agentica (un subconjunto: sin persistencia, sin Lua)."
+    - name: agentica-campfire
+      url: https://github.com/agentica-lang/agentica-campfire
+      description: "Group chat in Agentica: a port of 37signals' ONCE Campfire on Bond, EAG templates and agentica-db."
+      description_es: "Chat de grupo en Agentica: una adaptación de ONCE Campfire, de 37signals, sobre Bond, plantillas EAG y agentica-db."
+    - name: agentica-llama-server
+      url: https://github.com/agentica-lang/agentica-llama-server
+      description: "LLM inference server in Agentica: Bond + llama.cpp through FFI."
+      description_es: "Servidor de inferencia de LLM en Agentica: Bond y llama.cpp mediante FFI."
+- group: Research
+  group_es: Investigación
+  projects:
+    - name: agentica-lean
+      url: https://github.com/agentica-lang/agentica-lean
+      description: Lean specifications and proofs for Agentica builtins, checked against the real VM.
+      description_es: Especificaciones y pruebas en Lean para los builtins de Agentica, comprobadas contra la VM real.
+    - name: evals
+      url: https://github.com/agentica-lang/evals
+      description: "Agent evaluation of Agentica against Python and Go: tasks, harness and results."
+      description_es: "Evaluación de agentes de Agentica frente a Python y Go: tareas, arnés y resultados."
