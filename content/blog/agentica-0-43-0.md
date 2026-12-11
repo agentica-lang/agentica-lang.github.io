@@ -20,12 +20,12 @@ A `File.read_line` or `File.read_bytes` whose task is cancelled while the read r
 
 ## Try it
 
-Download the archive of your system from the [release page](https://github.com/agentica-lang/agentica/releases/tag/0.43.0), check it against `SHA256SUMS`, unpack it and put its `bin` folder on your `PATH`. On Linux x86-64:
+Download the archive of your system from the [release page](https://github.com/agentica-lang/agentica/releases/tag/0.43.0), check it against `SHA256SUMS`, unpack it and put the `bin` folder of the unpacked `agentica-0.43.0-<platform>` folder on your `PATH`. On Linux x86-64:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
 tar -xzf agentica-0.43.0-linux-x86_64.tar.gz
-bin/agentica --version
+agentica-0.43.0-linux-x86_64/bin/agentica --version
 ```
 
 If something breaks, [open an issue](https://github.com/agentica-lang/agentica/issues).
