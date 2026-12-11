@@ -6,7 +6,9 @@ draft: false
 tags: [performance, benchmark, vm]
 ---
 
-The Agentica VM has a new way to place short-lived values: each task gets its own young memory, a *nursery*, and only what lives on goes to the garbage collector. The work is tracked in [agentica#2217](https://github.com/agentica-lang/agentica/issues/2217). Four of its parts are merged into `master`. The switch that turns it on by default is not: that decision is still open, and the nursery is off unless you ask for it.
+Updated 2026-12-11: numbers measured again on Agentica 0.43.0.
+
+The Agentica VM has a new way to place short-lived values: each task gets its own young memory, a *nursery*, and only what lives on goes to the garbage collector. The work was tracked in [agentica#2217](https://github.com/agentica-lang/agentica/issues/2217), now closed. Five PRs from it are merged, and Agentica 0.43.0 shipped with the nursery off by default (`AGENTICA_GC_YOUNG=all` turns it on). The decision on the default moved to 0.44.0 in [agentica#2175](https://github.com/agentica-lang/agentica/issues/2175).
 
 This post explains what the nursery is, how it works, what it costs, what we tried and dropped, and what it measured on the programs of `benchmarks/`, a compiler run and two shapes with many tasks.
 
@@ -22,7 +24,7 @@ We measured it first ([agentica#1695](https://github.com/agentica-lang/agentica/
 
 So most of what libgc collected was dead before libgc ever looked at it. Two costs came from that:
 
-- **Collections.** libgc stops all threads to mark. On the compiler checking itself, the baseline of [agentica#1699](https://github.com/agentica-lang/agentica/pull/1699) measured that stop-the-world time at 22.8% of the run, on another machine and build. In this post's own runs (below) it is about 14% with `off` (1017 ms of 7428 ms) and about 6% with `all` (378 ms of 6641 ms); the stop-the-world time comes from the traced runs and the wall time from the timed ones, so the shares are approximate.
+- **Collections.** libgc stops all threads to mark. On the compiler checking itself, the baseline of [agentica#1699](https://github.com/agentica-lang/agentica/pull/1699) measured that stop-the-world time at 22.8% of the run, on another machine and build. In this post's own runs (below) it is about 18% with `off` (1321 ms of 7397 ms) and about 6% with `all` (423 ms of 6776 ms); the stop-the-world time comes from the traced runs and the wall time from the timed ones, so the shares are approximate.
 - **The allocation lock.** Each small allocation that refills a thread's free list takes libgc's global lock. With several schedulers allocating at once, the threads wait on each other ([agentica#2175](https://github.com/agentica-lang/agentica/issues/2175)).
 
 ## How it works
@@ -50,7 +52,7 @@ The switch is the environment variable `AGENTICA_GC_YOUNG`: `off` (the default),
 - **Copies.** Each promoted value is copied once. For a program whose values mostly live on (a large live set), that is extra work: see `live-set` below, which is slower with `all`.
 - **Memory.** A task holds up to about 1 MiB of chunks before it is evacuated, and each scheduler keeps up to 4 MiB in its pool. Programs with many tasks take more memory than with `off` (below).
 - **Code.** Each escape site needs its barrier, and each *stepper* (the C state of a block that runs across turns: a `Lazy` terminal, `File.each_line`, `Task.map`, regex blocks, `Profile.measure`, the FFI callbacks and others) needs a hook that gives its values to the evacuation ([agentica#2219](https://github.com/agentica-lang/agentica/pull/2219)).
-- **A known gap.** A task parked under both marks keeps its chunks, usually about 64 KiB. In a test program of [agentica#2224](https://github.com/agentica-lang/agentica/pull/2224) (not the `waiting` program below), 3000 such tasks held 320 MB of RSS, against 42 MB with `off`. That is the figure of #2224, before reuse; we did not measure it again.
+- **A known gap.** A task parked under both marks keeps its chunks, usually about 64 KiB. In a test program of [agentica#2224](https://github.com/agentica-lang/agentica/pull/2224) (not the `waiting` program below), 3000 such tasks held 320 MB of RSS, against 42 MB with `off`. That is the figure of #2224, before reuse; we did not measure it again. In 0.43.0 (#2233), a collection sweeps the chunks of parked tasks too, though between collections the marks still bound what they hold.
 
 ## What was tried and dropped
 
@@ -68,8 +70,9 @@ Merged into `master`:
 - [#2224](https://github.com/agentica-lang/agentica/pull/2224): a task that waits gives its chunks back, and all tasks share a budget.
 - [#2226](https://github.com/agentica-lang/agentica/pull/2226): the check mode's mappings count against `--max-heap`, and the weekly sweep runs the VM test modules in check mode.
 - [#2227](https://github.com/agentica-lang/agentica/pull/2227): chunk reuse, the per-scheduler pools.
+- [#2233](https://github.com/agentica-lang/agentica/pull/2233): part 6, tuning of the young chunks (young chunks are left out of libgc's live-data estimate, and collections sweep the chunks of parked tasks).
 
-Open: the last part, tuning and the decision to turn the nursery on by default. It has gates, all measured with `off` against `all`:
+Agentica 0.43.0 shipped with the nursery off by default (`AGENTICA_GC_YOUNG=all` to try it). [agentica#2217](https://github.com/agentica-lang/agentica/issues/2217) is now closed, and the decision on the default moved to 0.44.0 in [agentica#2175](https://github.com/agentica-lang/agentica/issues/2175). Its gates, all measured with `off` against `all`:
 
 | Gate | Passes when |
 |---|---|
@@ -85,112 +88,102 @@ The memory gate first said "at most 10% or 16 MB over `off`". The Agentica maint
 
 ## The numbers
 
-We built `master` before and after chunk reuse and ran each program with `off` and `all`.
+We ran the released Agentica 0.43.0 binary on each program with `off` and `all`.
 
-- **off** and **all**: built at [`f7c8277`](https://github.com/agentica-lang/agentica/commit/f7c8277ef36110aacfdf3414884711090eb1b5ff), the head of #2227, which `master` merged as `fe3840f` (the difference from `f7c8277` is the docs, code comments and docs test of #2228, which came in before the merge, and no change to what the VM does).
-- **all, before reuse** (the "before" columns): built at [`b75c598`](https://github.com/agentica-lang/agentica/commit/b75c598f9), `master` just before #2227.
-- `make AGENTICA_GC=vendored`: libgc 8.2.12 linked statically, as the release binaries do, so both builds carry the spin hint of the last section. System OpenSSL and zlib.
-- A 4-core x86 laptop-class CPU, 12 GB RAM, NVMe, Linux. 8 schedulers (the default, one per logical core). The machine was otherwise idle, but see the noise note below.
+- **Built**: the Agentica 0.43.0 release binary (Linux x86_64 archive), which links libgc 8.2.12 statically with the spin hint of the last section.
+- A 4-core x86 laptop-class CPU, 12 GB RAM, NVMe, Linux. 8 schedulers (the default, one per logical core). The machine was kept quiet for the run.
 - Each program compiled once to bytecode and run with `agentica run`. 5 timed runs per mode, the modes interleaved; the tables show the median and, in brackets, the fastest and slowest run. Peak RSS (resident memory, from `/usr/bin/time`) is the median of the same runs. Ratios use the unrounded medians. Collections and stop-the-world time are the median of 3 more runs with the `gc` trace on.
 - `self-check` is `agentica --no-cache check compiler/front_end.agc`: the compiler checks itself, and the compiler runs with the same setting. `waiting N` is N tasks that each make about 1 MB of strings and then wait on a channel (the `WAITING_TASKS` program of `tests/test_vm_multicore.py`). The rest are `benchmarks/programs` at size 1.
 
 Wall time in ms (lower is better):
 
-| Program | off | all, before reuse | all | all / off |
-|---|--:|--:|--:|--:|
-| `self-check` | 7428 (7220–9265) | 7975 (7681–9692) | 6641 (6556–6644) | 0.89 |
-| `ats-int-readers` | 52 (50–65) | 51 (50–53) | 47 (45–53) | 0.91 |
-| `ats-writers` | 116 (113–119) | 127 (119–132) | 117 (116–128) | 1.00 |
-| `bytes` | 224 (212–244) | 219 (212–237) | 210 (209–217) | 0.94 |
-| `channel-pingpong` | 99 (98–102) | 115 (113–119) | 102 (99–108) | 1.03 |
-| `deadline-pingpong` | 54 (53–70) | 60 (59–63) | 54 (54–59) | 1.01 |
-| `line-scan` | 412 (407–425) | 440 (368–521) | 376 (351–394) | 0.91 |
-| `list-build` | 36 (35–42) | 38 (36–41) | 20 (18–20) | 0.55 |
-| `list-bulk` | 69 (68–72) | 92 (87–107) | 83 (78–93) | 1.21 |
-| `live-set` | 994 (953–1146) | 1414 (1390–1435) | 1288 (1256–1603) | 1.30 |
-| `logger-disabled` | 240 (216–261) | 306 (294–316) | 243 (240–260) | 1.01 |
-| `maps` | 57 (52–64) | 51 (46–60) | 27 (26–31) | 0.47 |
-| `maze-bfs` | 45 (38–51) | 53 (45–80) | 27 (24–36) | 0.61 |
-| `parallel-alloc` | 260 (251–268) | 247 (230–259) | 202 (174–209) | 0.78 |
-| `print-lines` | 157 (153–190) | 144 (137–154) | 139 (132–142) | 0.88 |
-| `read-lines` | 525 (517–575) | 506 (486–523) | 464 (448–487) | 0.88 |
-| `regex` | 90 (84–105) | 92 (86–120) | 77 (72–90) | 0.85 |
-| `resp-scan` | 444 (384–498) | 463 (446–474) | 469 (382–490) | 1.06 |
-| `sleepers` | 69 (67–71) | 69 (68–78) | 72 (67–74) | 1.04 |
-| `small-values` | 57 (56–62) | 57 (56–65) | 44 (41–45) | 0.77 |
-| `store-clients` | 109 (100–116) | 118 (113–125) | 118 (111–125) | 1.08 |
-| `waiting 300` | 326 (317–374) | 328 (327–331) | 333 (328–347) | 1.02 |
-| `waiting 3000` | 3120 (2773–3182) | 1778 (1758–2332) | 1332 (1311–1631) | 0.43 |
+| Program | off | all | all / off |
+|---|--:|--:|--:|
+| `self-check` | 7397 (7377–8068) | 6776 (6696–7033) | 0.92 |
+| `ats-int-readers` | 52 (48–56) | 46 (43–55) | 0.88 |
+| `ats-writers` | 115 (110–120) | 116 (112–120) | 1.01 |
+| `bytes` | 238 (226–263) | 221 (213–226) | 0.93 |
+| `channel-pingpong` | 121 (115–132) | 112 (110–119) | 0.93 |
+| `deadline-pingpong` | 64 (61–65) | 61 (60–70) | 0.94 |
+| `line-scan` | 412 (391–433) | 452 (379–492) | 1.10 |
+| `list-build` | 36 (33–39) | 21 (19–27) | 0.57 |
+| `list-bulk` | 72 (69–72) | 90 (81–105) | 1.25 |
+| `live-set` | 1006 (983–1058) | 1278 (1233–1291) | 1.27 |
+| `logger-disabled` | 246 (240–279) | 244 (242–250) | 0.99 |
+| `maps` | 51 (51–56) | 24 (21–26) | 0.47 |
+| `maze-bfs` | 35 (35–50) | 21 (20–22) | 0.58 |
+| `parallel-alloc` | 224 (201–233) | 172 (165–184) | 0.77 |
+| `print-lines` | 106 (93–108) | 101 (96–113) | 0.95 |
+| `read-lines` | 507 (420–585) | 434 (403–451) | 0.86 |
+| `regex` | 75 (72–85) | 62 (61–67) | 0.82 |
+| `resp-scan` | 386 (382–396) | 376 (366–427) | 0.97 |
+| `sleepers` | 67 (66–72) | 69 (67–73) | 1.02 |
+| `small-values` | 61 (57–64) | 38 (38–45) | 0.63 |
+| `store-clients` | 107 (105–114) | 114 (109–125) | 1.07 |
+| `waiting 300` | 316 (315–320) | 325 (319–327) | 1.03 |
+| `waiting 3000` | 2659 (2470–2737) | 1463 (1445–1510) | 0.55 |
 
 Peak RSS, libgc collections and total stop-the-world time:
 
-| Program | RSS MB off / before / all | collections off / before / all | stop-the-world ms off / before / all |
+| Program | RSS MB off / all | collections off / all | stop-the-world ms off / all |
 |---|--:|--:|--:|
-| `self-check` | 547 / 504 / 461 | 15 / 24 / 11 | 1017.4 / 1305.6 / 378.0 |
-| `ats-int-readers` | 41 / 39 / 31 | 1 / 2 / 0 | 0.4 / 1.8 / 0.0 |
-| `ats-writers` | 11 / 11 / 11 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `bytes` | 51 / 48 / 46 | 2 / 3 / 1 | 0.8 / 1.5 / 0.3 |
-| `channel-pingpong` | 20 / 25 / 8 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `deadline-pingpong` | 13 / 16 / 7 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `line-scan` | 60 / 72 / 63 | 3 / 5 / 4 | 4.9 / 7.9 / 4.7 |
-| `list-build` | 33 / 39 / 17 | 0 / 1 / 0 | 0.0 / 0.4 / 0.0 |
-| `list-bulk` | 45 / 67 / 59 | 2 / 2 / 2 | 1.2 / 2.2 / 2.4 |
-| `live-set` | 128 / 176 / 201 | 16 / 27 / 11 | 111.1 / 180.5 / 74.0 |
-| `logger-disabled` | 7 / 7 / 6 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `maps` | 41 / 38 / 14 | 1 / 2 / 0 | 0.5 / 1.4 / 0.0 |
-| `maze-bfs` | 29 / 38 / 14 | 0 / 1 / 0 | 0.0 / 0.6 / 0.0 |
-| `parallel-alloc` | 41 / 105 / 38 | 14 / 22 / 1 | 6.7 / 15.5 / 0.9 |
-| `print-lines` | 37 / 34 / 29 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `read-lines` | 41 / 46 / 23 | 5 / 11 / 1 | 2.5 / 4.1 / 0.4 |
-| `regex` | 40 / 39 / 25 | 0 / 1 / 0 | 0.0 / 0.4 / 0.0 |
-| `resp-scan` | 41 / 37 / 38 | 3 / 7 / 4 | 1.0 / 2.5 / 1.9 |
-| `sleepers` | 17 / 17 / 16 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `small-values` | 32 / 38 / 17 | 0 / 1 / 0 | 0.0 / 0.4 / 0.0 |
-| `store-clients` | 16 / 39 / 36 | 0 / 0 / 0 | 0.0 / 0.0 / 0.0 |
-| `waiting 300` | 41 / 120 / 125 | 18 / 17 / 6 | 13.2 / 9.0 / 5.9 |
-| `waiting 3000` | 41 / 139 / 155 | 217 / 148 / 11 | 225.1 / 198.6 / 12.8 |
+| `self-check` | 544 / 480 | 16 / 11 | 1320.7 / 423.2 |
+| `ats-int-readers` | 40 / 31 | 1 / 0 | 0.3 / 0.0 |
+| `ats-writers` | 10 / 10 | 0 / 0 | 0.0 / 0.0 |
+| `bytes` | 50 / 45 | 2 / 1 | 0.7 / 0.3 |
+| `channel-pingpong` | 19 / 6 | 0 / 0 | 0.0 / 0.0 |
+| `deadline-pingpong` | 12 / 6 | 0 / 0 | 0.0 / 0.0 |
+| `line-scan` | 59 / 66 | 3 / 3 | 5.4 / 3.4 |
+| `list-build` | 33 / 16 | 0 / 0 | 0.0 / 0.0 |
+| `list-bulk` | 44 / 60 | 2 / 2 | 1.1 / 2.8 |
+| `live-set` | 127 / 200 | 16 / 14 | 150.8 / 105.9 |
+| `logger-disabled` | 6 / 6 | 0 / 0 | 0.0 / 0.0 |
+| `maps` | 40 / 13 | 1 / 0 | 0.3 / 0.0 |
+| `maze-bfs` | 28 / 13 | 0 / 0 | 0.0 / 0.0 |
+| `parallel-alloc` | 40 / 38 | 14 / 1 | 4.4 / 0.8 |
+| `print-lines` | 34 / 30 | 0 / 0 | 0.0 / 0.0 |
+| `read-lines` | 40 / 37 | 5 / 0 | 1.9 / 0.0 |
+| `regex` | 40 / 25 | 0 / 0 | 0.0 / 0.0 |
+| `resp-scan` | 40 / 37 | 3 / 4 | 1.1 / 1.5 |
+| `sleepers` | 16 / 16 | 0 / 0 | 0.0 / 0.0 |
+| `small-values` | 33 / 15 | 0 / 0 | 0.0 / 0.0 |
+| `store-clients` | 15 / 35 | 0 / 0 | 0.0 / 0.0 |
+| `waiting 300` | 40 / 63 | 18 / 32 | 8.6 / 15.4 |
+| `waiting 3000` | 40 / 80 | 217 / 50 | 245.0 / 69.8 |
 
-The other 12 programs of `benchmarks/programs` run in under 40 ms with no collection in any mode, and their times and RSS were within a few ms and MB of each other.
+The other 12 programs of `benchmarks/programs` run in under 40 ms with no collection in either mode, and their times and RSS were within 11 ms and 8 MB of each other.
 
 What we read in them:
 
-- **Reuse is what makes the nursery pay.** Without it, `all` asked libgc for a new chunk per 32 KiB to 1 MiB, so libgc collected as often as with `off` or more, and most programs were slower or took more memory. With it, the compiler checking itself collects 11 times instead of 15, and its stop-the-world time falls from 1017 ms to 378 ms (63% less), for 11% less wall time and 16% less RSS. The gate asks for 50% less stop-the-world time; we did not count instructions, the other half of that gate.
-- **Allocation-heavy programs gain most.** `maps`, `list-build`, `maze-bfs`, `small-values` and `parallel-alloc` (four tasks allocating on several schedulers, the shape of #2175) take 22 to 53% less time, and all but `parallel-alloc` take about half the memory or less.
-- **Many tasks cost memory.** `waiting 300` takes 3.04 times the RSS of `off` (125 MB against 41 MB), `waiting 3000` 3.78 times (155 MB), and `store-clients` 2.26 times (36 MB against 16 MB). All three are above the 2x memory gate as it is written. The issue exempts only thousands of parked tasks next to a ping-pong, and `waiting 3000` has no ping-pong, so it is not exempt. Whether these shapes count as common is part of the open decision. `waiting 3000` is also much faster with `all`: 11 collections instead of 217.
-- **A large live set costs time.** `live-set` keeps 200,000 entries alive while it replaces values: with `all` it copies what survives and is 30% slower, with more RSS. `list-bulk` is 21% slower (69 against 83 ms; the ranges do not overlap, though the program is short). These are the cases the tuning part has to look at.
-- **Noise.** Programs under 100 ms move by several ms between runs. We also ran the older build with `off` (those runs are not in the tables). With the nursery off, the two builds should behave the same, but we did not check that. The two `off` medians differed by 10% on `ats-writers` (128 against 116 ms) and by 32% on `logger-disabled` (317 against 240 ms); we did not look into why. So read differences of that size on short programs as noise.
+- **Collector work on the compiler.** Checking itself, the compiler collects 11 times instead of 16, and its stop-the-world time falls from 1320.7 ms to 423.2 ms (68% less), for 8% less wall time (6776 against 7397 ms) and 12% less RSS (480 against 544 MB). That clears the 50% stop-the-world half of the collector-work gate; we did not count instructions, the other half.
+- **Allocation-heavy programs gain most.** `maps`, `list-build`, `maze-bfs`, `small-values` and `parallel-alloc` (four tasks allocating on several schedulers, the shape of #2175) take 23 to 53% less time, and all but `parallel-alloc` take half the memory or less.
+- **Many tasks cost memory, though tuning cut it.** After #2233, `waiting 300` takes 1.57 times the RSS of `off` (63 against 40 MB) and `waiting 3000` takes 1.98 times (80 against 40 MB), both under the 2x memory gate. `waiting 3000` is also 45% faster with `all`: 50 collections instead of 217, and 69.8 ms of stop-the-world time instead of 245.0 ms. `store-clients` still takes 2.35 times the RSS of `off` (35 against 15 MB), with zero collections in either mode, which stays above the 2x gate; whether that shape counts as common is part of the 0.44.0 decision.
+- **A large live set costs time.** `live-set` keeps 200,000 entries alive while it replaces values: with `all` it copies what survives and is 27% slower (1278 against 1006 ms), with 1.57 times the RSS (200 against 127 MB). `list-bulk` is 25% slower (90 against 72 ms; the ranges 69–72 and 81–105 ms do not overlap, though the program is short). `line-scan` was 10% slower by median (452 against 412 ms), with overlapping ranges (391–433 and 379–492 ms). These remain the cases for 0.44.0 (#2175) to weigh.
+- **Short programs.** Programs under 100 ms still vary by several ms between runs (for example, `regex` at 72–85 ms with `off` and 61–67 ms with `all`, or `line-scan` at 379–492 ms with `all`), so read small differences on short runs with that spread in mind.
 
-A second, shorter run, with the machine kept quiet for it, on four of the shapes: `off` against `all` with reuse, 3 timed runs each (fastest and slowest in brackets), RSS and collections as above. It agrees with the first:
-
-| Program | off ms | all ms | RSS MB off / all | collections off / all | stop-the-world ms off / all |
-|---|--:|--:|--:|--:|--:|
-| `self-check` | 7487 (7449–7497) | 6473 (6435–6549) | 547 / 469 | 15 / 11 | 1034.1 / 372.8 |
-| `maps` | 58 (54–62) | 28 (25–39) | 41 / 14 | 1 / 0 | 0.4 / 0.0 |
-| `parallel-alloc` | 218 (211–223) | 171 (166–175) | 41 / 39 | 14 / 2 | 4.6 / 1.2 |
-| `waiting 3000` | 2630 (2623–2822) | 1336 (1268–1342) | 41 / 164 | 217 / 13 | 234.9 / 17.3 |
-
-What we did not measure: the `alloc` program of #2175 at 1, 4 and 8 tasks against as many processes, the HTTP server under load, instruction counts and the check-mode runs. Those are for the gates of the last part.
+What we did not measure: the `alloc` program of #2175 at 1, 4 and 8 tasks against as many processes, the HTTP server under load, instruction counts and the check-mode runs. Those are for the 0.44.0 decision in #2175.
 
 ## Run it yourself
 
-```sh
-git clone https://github.com/agentica-lang/agentica && cd agentica
-git checkout fe3840f
-git submodule update --init
-make AGENTICA_GC=vendored
+Download the Linux x86-64 archive and `SHA256SUMS` from the [0.43.0 release page](https://github.com/agentica-lang/agentica/releases/tag/0.43.0), check the archive, unpack it, and run against a checkout of the `0.43.0` tag:
 
-dist/agentica compile benchmarks/programs/maps.agc -o maps.agcb
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf agentica-0.43.0-linux-x86_64.tar.gz
+
+git clone --branch 0.43.0 --depth 1 https://github.com/agentica-lang/agentica && cd agentica
+../agentica-0.43.0-linux-x86_64/bin/agentica compile benchmarks/programs/maps.agc -o maps.agcb
 for mode in off all; do
-  AGENTICA_GC_YOUNG=$mode /usr/bin/time -f "$mode: %e s, %M KB" dist/agentica run -- maps.agcb > /dev/null
+  AGENTICA_GC_YOUNG=$mode /usr/bin/time -f "$mode: %e s, %M KB" ../agentica-0.43.0-linux-x86_64/bin/agentica run -- maps.agcb > /dev/null
   AGENTICA_GC_YOUNG=$mode AGENTICA_VM_TRACE=gc AGENTICA_VM_TRACE_FILE=gc-$mode.trace \
-    dist/agentica run -- maps.agcb > /dev/null
+    ../agentica-0.43.0-linux-x86_64/bin/agentica run -- maps.agcb > /dev/null
   grep ' pauses ' gc-$mode.trace     # total_us is the stop-the-world time, count the collections
 done
 
-AGENTICA_GC_YOUNG=all /usr/bin/time -f "%e s, %M KB" dist/agentica --no-cache check compiler/front_end.agc
+AGENTICA_GC_YOUNG=all /usr/bin/time -f "%e s, %M KB" ../agentica-0.43.0-linux-x86_64/bin/agentica --no-cache check compiler/front_end.agc
 ```
 
-For "before reuse", build `b75c598` the same way. Run each mode several times, in turns, on a quiet machine.
+Run each mode several times, in turns, on a quiet machine.
 
 ## A finding upstream in libgc
 
