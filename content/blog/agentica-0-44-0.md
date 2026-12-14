@@ -20,7 +20,6 @@ Save this as `serial.agc`:
 host module Serial
   resource Port
 
-
   def open(port: Int, baud: Int) -> Result[Port]
   def write(port: Port, data: Bytes) -> Result[Int]
   def close(port: Port) -> Void
