@@ -12,3 +12,6 @@ agentica_description = "La documentación del lenguaje: el tour, la biblioteca d
 # Una página en español cuya página en inglés cambió después de su traducción (su source_hash)
 stale_notice = "Esta página puede estar desactualizada: la página en inglés cambió después de esta traducción."
 stale_link = "Lee la página en inglés"
+
+# Los enlaces sociales del pie
+social_x = "Agentica en X"

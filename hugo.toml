@@ -51,6 +51,14 @@ disableKinds = ["taxonomy", "term"]
   # Every page links the blog feed (_partials/favicon.html), not its own or the root feed.
   feedLink = false
 
+  # The accounts of the footer, one table each. A name needs assets/icons/<name>.svg and a social_<name> word in i18n.
+  [params.social.x]
+    url = "https://x.com/agentica_lang"
+
+  # The Organization node of the home page's JSON-LD: the theme's sameAs default is only the GitHub org, so list the accounts here too.
+  [params.organization]
+    sameAs = ["https://github.com/agentica-lang", "https://x.com/agentica_lang"]
+
   # The SoftwareSourceCode node of the home page's JSON-LD.
   [params.software]
     codeRepository = "https://github.com/agentica-lang/agentica"
