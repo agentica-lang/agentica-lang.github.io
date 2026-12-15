@@ -1,0 +1,4 @@
+{{- range $name, $account := site.Params.social }}
+{{- $label := i18n (printf "social_%s" $name) }}
+ · <a href="{{ $account.url }}" rel="me noopener" aria-label="{{ $label }}" title="{{ $label }}">{{ (resources.Get (printf "icons/%s.svg" $name)).Content | safeHTML }}</a>
+{{- end }}
