@@ -17,7 +17,7 @@ This post says how the server is built, what its benchmark measures, the numbers
 - Up to 127 players in one world, who see each other move, build and chat.
 - Flat worlds, or hills, caves, lakes and trees from a seed (the terrain generator is ClassiCube's own, in C, called through an `extern module`).
 - The world is saved as you build, into SQLite through [agentica-db](https://github.com/agentica-lang/agentica-db), and is there after a restart.
-- TCP comes from [dock](https://github.com/agentica-lang/packages).
+- TCP comes from [dock](https://github.com/agentica-lang/packages/tree/main/dock).
 
 ## How it is built
 
