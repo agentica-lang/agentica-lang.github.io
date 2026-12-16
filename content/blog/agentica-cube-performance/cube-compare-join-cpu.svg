@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-labelledby="t d">
+<title id="t">CPU of the server when 100 players join at once</title>
+<desc id="d">Horizontal bars of the CPU time of the server in milliseconds when 100 players join at once: 230 for Agentica, 4110 for cserver and 4430 for MCGalaxy.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .agc{fill:#257de0}.cs{fill:#f47230}.mcg{fill:#00b894}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .agc{fill:#338ced}.cs{fill:#e76624}.mcg{fill:#00a888}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="229" rx="8"/>
+<text class="t title" x="24" y="32">CPU of the server when 100 players join at once</text>
+<text class="m" x="24" y="53">Milliseconds of CPU time</text>
+<rect class="agc" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Agentica</text>
+<rect class="cs" x="134" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="154" y="80">cserver</text>
+<rect class="mcg" x="236" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="256" y="80">MCGalaxy</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="168" data-tick="0"/>
+<text class="m" x="240.00" y="186" text-anchor="middle">0</text>
+<line class="grid" x1="320.00" y1="92" x2="320.00" y2="168" data-tick="1000"/>
+<text class="m" x="320.00" y="186" text-anchor="middle">1000</text>
+<line class="grid" x1="400.00" y1="92" x2="400.00" y2="168" data-tick="2000"/>
+<text class="m" x="400.00" y="186" text-anchor="middle">2000</text>
+<line class="grid" x1="480.00" y1="92" x2="480.00" y2="168" data-tick="3000"/>
+<text class="m" x="480.00" y="186" text-anchor="middle">3000</text>
+<line class="grid" x1="560.00" y1="92" x2="560.00" y2="168" data-tick="4000"/>
+<text class="m" x="560.00" y="186" text-anchor="middle">4000</text>
+<line class="grid" x1="640.00" y1="92" x2="640.00" y2="168" data-tick="5000"/>
+<text class="m" x="640.00" y="186" text-anchor="middle">5000</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="168"/>
+<text class="t" x="24" y="134.5"><tspan x="24" dy="0">100 join at once</tspan></text>
+<path class="agc" d="M240.00,100 H254.40 a4.00,4.00 0 0 1 4.00,4.00 V114.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="230" data-x="240.00" data-w="18.40"/>
+<text class="t v" x="266.40" y="113.50">230 ms</text>
+<path class="cs" d="M240.00,121 H564.80 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="4110" data-x="240.00" data-w="328.80"/>
+<text class="t v" x="576.80" y="134.50">4110 ms</text>
+<path class="mcg" d="M240.00,142 H590.40 a4.00,4.00 0 0 1 4.00,4.00 V156.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="4430" data-x="240.00" data-w="354.40"/>
+<text class="t v" x="602.40" y="155.50">4430 ms</text>
+<text class="m" x="440.0" y="216" text-anchor="middle">CPU of the server (ms)</text>
+</svg>

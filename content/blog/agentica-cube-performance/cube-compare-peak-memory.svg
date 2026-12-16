@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 542" width="720" height="542" role="img" aria-labelledby="t d">
+<title id="t">Peak memory of the server, three servers</title>
+<desc id="d">Horizontal bars of the peak memory of the server in MiB, for Agentica, cserver and MCGalaxy. 1 player joins: 57, 6 and 69. 100 join at once: 57, 36 and 80. 100 players move: 82, 38 and 79. 400 edits a second: 67, 12 and 75. The same edits while 100 players join: 99, 25 and 81.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .agc{fill:#257de0}.cs{fill:#f47230}.mcg{fill:#00b894}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .agc{fill:#338ced}.cs{fill:#e76624}.mcg{fill:#00a888}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="541" rx="8"/>
+<text class="t title" x="24" y="32">Peak memory of the server, three servers</text>
+<text class="m" x="24" y="53">MiB, the peak resident memory of the server process</text>
+<rect class="agc" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Agentica</text>
+<rect class="cs" x="134" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="154" y="80">cserver</text>
+<rect class="mcg" x="236" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="256" y="80">MCGalaxy</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="480" data-tick="0"/>
+<text class="m" x="240.00" y="498" text-anchor="middle">0</text>
+<line class="grid" x1="320.00" y1="92" x2="320.00" y2="480" data-tick="20"/>
+<text class="m" x="320.00" y="498" text-anchor="middle">20</text>
+<line class="grid" x1="400.00" y1="92" x2="400.00" y2="480" data-tick="40"/>
+<text class="m" x="400.00" y="498" text-anchor="middle">40</text>
+<line class="grid" x1="480.00" y1="92" x2="480.00" y2="480" data-tick="60"/>
+<text class="m" x="480.00" y="498" text-anchor="middle">60</text>
+<line class="grid" x1="560.00" y1="92" x2="560.00" y2="480" data-tick="80"/>
+<text class="m" x="560.00" y="498" text-anchor="middle">80</text>
+<line class="grid" x1="640.00" y1="92" x2="640.00" y2="480" data-tick="100"/>
+<text class="m" x="640.00" y="498" text-anchor="middle">100</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="480"/>
+<text class="t" x="24" y="134.5"><tspan x="24" dy="0">1 player joins</tspan></text>
+<path class="agc" d="M240.00,100 H464.00 a4.00,4.00 0 0 1 4.00,4.00 V114.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="57" data-x="240.00" data-w="228.00"/>
+<text class="t v" x="476.00" y="113.50">57</text>
+<path class="cs" d="M240.00,121 H260.00 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="6" data-x="240.00" data-w="24.00"/>
+<text class="t v" x="272.00" y="134.50">6</text>
+<path class="mcg" d="M240.00,142 H512.00 a4.00,4.00 0 0 1 4.00,4.00 V156.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="69" data-x="240.00" data-w="276.00"/>
+<text class="t v" x="524.00" y="155.50">69</text>
+<text class="t" x="24" y="212.5"><tspan x="24" dy="0">100 join at once</tspan></text>
+<path class="agc" d="M240.00,178 H464.00 a4.00,4.00 0 0 1 4.00,4.00 V192.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="57" data-x="240.00" data-w="228.00"/>
+<text class="t v" x="476.00" y="191.50">57</text>
+<path class="cs" d="M240.00,199 H380.00 a4.00,4.00 0 0 1 4.00,4.00 V213.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="36" data-x="240.00" data-w="144.00"/>
+<text class="t v" x="392.00" y="212.50">36</text>
+<path class="mcg" d="M240.00,220 H556.00 a4.00,4.00 0 0 1 4.00,4.00 V234.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="80" data-x="240.00" data-w="320.00"/>
+<text class="t v" x="568.00" y="233.50">80</text>
+<text class="t" x="24" y="282.5"><tspan x="24" dy="0">100 players move</tspan><tspan x="24" dy="16">(20 poses a second each)</tspan></text>
+<path class="agc" d="M240.00,256 H564.00 a4.00,4.00 0 0 1 4.00,4.00 V270.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="82" data-x="240.00" data-w="328.00"/>
+<text class="t v" x="576.00" y="269.50">82</text>
+<path class="cs" d="M240.00,277 H388.00 a4.00,4.00 0 0 1 4.00,4.00 V291.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="38" data-x="240.00" data-w="152.00"/>
+<text class="t v" x="400.00" y="290.50">38</text>
+<path class="mcg" d="M240.00,298 H552.00 a4.00,4.00 0 0 1 4.00,4.00 V312.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="79" data-x="240.00" data-w="316.00"/>
+<text class="t v" x="564.00" y="311.50">79</text>
+<text class="t" x="24" y="360.5"><tspan x="24" dy="0">400 edits a second</tspan><tspan x="24" dy="16">(20 players)</tspan></text>
+<path class="agc" d="M240.00,334 H504.00 a4.00,4.00 0 0 1 4.00,4.00 V348.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="67" data-x="240.00" data-w="268.00"/>
+<text class="t v" x="516.00" y="347.50">67</text>
+<path class="cs" d="M240.00,355 H284.00 a4.00,4.00 0 0 1 4.00,4.00 V369.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="12" data-x="240.00" data-w="48.00"/>
+<text class="t v" x="296.00" y="368.50">12</text>
+<path class="mcg" d="M240.00,376 H536.00 a4.00,4.00 0 0 1 4.00,4.00 V390.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="75" data-x="240.00" data-w="300.00"/>
+<text class="t v" x="548.00" y="389.50">75</text>
+<text class="t" x="24" y="438.5"><tspan x="24" dy="0">the same edits while</tspan><tspan x="24" dy="16">100 more players join</tspan></text>
+<path class="agc" d="M240.00,412 H632.00 a4.00,4.00 0 0 1 4.00,4.00 V426.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="99" data-x="240.00" data-w="396.00"/>
+<text class="t v" x="644.00" y="425.50">99</text>
+<path class="cs" d="M240.00,433 H336.00 a4.00,4.00 0 0 1 4.00,4.00 V447.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="25" data-x="240.00" data-w="100.00"/>
+<text class="t v" x="348.00" y="446.50">25</text>
+<path class="mcg" d="M240.00,454 H560.00 a4.00,4.00 0 0 1 4.00,4.00 V468.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="81" data-x="240.00" data-w="324.00"/>
+<text class="t v" x="572.00" y="467.50">81</text>
+<text class="m" x="440.0" y="528" text-anchor="middle">Peak memory (MiB)</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" width="720" height="386" role="img" aria-labelledby="t d">
+<title id="t">Time to get the level, three servers</title>
+<desc id="d">Horizontal bars of the time to get the level in milliseconds, on a log scale, for Agentica, cserver and MCGalaxy. 20 join at once, median: 5, 4456 and 354. 100 join at once, median: 39, 7772 and 988. 100 join at once, the slowest: 54, 7775 and 2934.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .agc{fill:#257de0}.cs{fill:#f47230}.mcg{fill:#00b894}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .agc{fill:#338ced}.cs{fill:#e76624}.mcg{fill:#00a888}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="385" rx="8"/>
+<text class="t title" x="24" y="32">Time to get the level, three servers</text>
+<text class="m" x="24" y="53">From the connection until the player has the level. Log scale: each line is 10 times the one before</text>
+<rect class="agc" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Agentica</text>
+<rect class="cs" x="134" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="154" y="80">cserver</text>
+<rect class="mcg" x="236" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="256" y="80">MCGalaxy</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="324" data-tick="1"/>
+<text class="m" x="240.00" y="342" text-anchor="middle">1</text>
+<line class="grid" x1="340.00" y1="92" x2="340.00" y2="324" data-tick="10"/>
+<text class="m" x="340.00" y="342" text-anchor="middle">10</text>
+<line class="grid" x1="440.00" y1="92" x2="440.00" y2="324" data-tick="100"/>
+<text class="m" x="440.00" y="342" text-anchor="middle">100</text>
+<line class="grid" x1="540.00" y1="92" x2="540.00" y2="324" data-tick="1000"/>
+<text class="m" x="540.00" y="342" text-anchor="middle">1000</text>
+<line class="grid" x1="640.00" y1="92" x2="640.00" y2="324" data-tick="10000"/>
+<text class="m" x="640.00" y="342" text-anchor="middle">10000</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="324"/>
+<text class="t" x="24" y="126.5"><tspan x="24" dy="0">20 join at once</tspan><tspan x="24" dy="16">(median)</tspan></text>
+<path class="agc" d="M240.00,100 H305.90 a4.00,4.00 0 0 1 4.00,4.00 V114.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="5" data-x="240.00" data-w="69.90"/>
+<text class="t v" x="317.90" y="113.50">5 ms</text>
+<path class="cs" d="M240.00,121 H600.89 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="4456" data-x="240.00" data-w="364.89"/>
+<text class="t v" x="612.89" y="134.50">4456 ms</text>
+<path class="mcg" d="M240.00,142 H490.90 a4.00,4.00 0 0 1 4.00,4.00 V156.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="354" data-x="240.00" data-w="254.90"/>
+<text class="t v" x="502.90" y="155.50">354 ms</text>
+<text class="t" x="24" y="204.5"><tspan x="24" dy="0">100 join at once</tspan><tspan x="24" dy="16">(median)</tspan></text>
+<path class="agc" d="M240.00,178 H395.11 a4.00,4.00 0 0 1 4.00,4.00 V192.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="39" data-x="240.00" data-w="159.11"/>
+<text class="t v" x="407.11" y="191.50">39 ms</text>
+<path class="cs" d="M240.00,199 H625.05 a4.00,4.00 0 0 1 4.00,4.00 V213.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="7772" data-x="240.00" data-w="389.05"/>
+<text class="t v" x="637.05" y="212.50">7772 ms</text>
+<path class="mcg" d="M240.00,220 H535.48 a4.00,4.00 0 0 1 4.00,4.00 V234.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="988" data-x="240.00" data-w="299.48"/>
+<text class="t v" x="547.48" y="233.50">988 ms</text>
+<text class="t" x="24" y="282.5"><tspan x="24" dy="0">100 join at once</tspan><tspan x="24" dy="16">(the slowest)</tspan></text>
+<path class="agc" d="M240.00,256 H409.24 a4.00,4.00 0 0 1 4.00,4.00 V270.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="54" data-x="240.00" data-w="173.24"/>
+<text class="t v" x="421.24" y="269.50">54 ms</text>
+<path class="cs" d="M240.00,277 H625.07 a4.00,4.00 0 0 1 4.00,4.00 V291.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="7775" data-x="240.00" data-w="389.07"/>
+<text class="t v" x="637.07" y="290.50">7775 ms</text>
+<path class="mcg" d="M240.00,298 H582.75 a4.00,4.00 0 0 1 4.00,4.00 V312.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="2934" data-x="240.00" data-w="346.75"/>
+<text class="t v" x="594.75" y="311.50">2934 ms</text>
+<text class="m" x="440.0" y="372" text-anchor="middle">Time to get the level (ms, log scale)</text>
+</svg>

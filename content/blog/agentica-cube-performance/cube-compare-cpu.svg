@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464" role="img" aria-labelledby="t d">
+<title id="t">CPU of the server by scenario, three servers</title>
+<desc id="d">Horizontal bars of the CPU of the server in percent of one core, for Agentica, cserver and MCGalaxy. 100 idle players: 0, 4 and 3. 100 players move: 36, 10 and 44. 400 edits a second: 62, 2 and 25. The same edits while 100 players join: 105, 37 and 90.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .agc{fill:#257de0}.cs{fill:#f47230}.mcg{fill:#00b894}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .agc{fill:#338ced}.cs{fill:#e76624}.mcg{fill:#00a888}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="463" rx="8"/>
+<text class="t title" x="24" y="32">CPU of the server by scenario, three servers</text>
+<text class="m" x="24" y="53">Percent of one core: 100% is one core</text>
+<rect class="agc" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Agentica</text>
+<rect class="cs" x="134" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="154" y="80">cserver</text>
+<rect class="mcg" x="236" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="256" y="80">MCGalaxy</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="402" data-tick="0"/>
+<text class="m" x="240.00" y="420" text-anchor="middle">0</text>
+<line class="grid" x1="310.00" y1="92" x2="310.00" y2="402" data-tick="20"/>
+<text class="m" x="310.00" y="420" text-anchor="middle">20</text>
+<line class="grid" x1="380.00" y1="92" x2="380.00" y2="402" data-tick="40"/>
+<text class="m" x="380.00" y="420" text-anchor="middle">40</text>
+<line class="grid" x1="450.00" y1="92" x2="450.00" y2="402" data-tick="60"/>
+<text class="m" x="450.00" y="420" text-anchor="middle">60</text>
+<line class="grid" x1="520.00" y1="92" x2="520.00" y2="402" data-tick="80"/>
+<text class="m" x="520.00" y="420" text-anchor="middle">80</text>
+<line class="grid" x1="590.00" y1="92" x2="590.00" y2="402" data-tick="100"/>
+<text class="m" x="590.00" y="420" text-anchor="middle">100</text>
+<line class="grid" x1="660.00" y1="92" x2="660.00" y2="402" data-tick="120"/>
+<text class="m" x="660.00" y="420" text-anchor="middle">120</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="402"/>
+<line class="ref" x1="590.00" y1="92" x2="590.00" y2="402"/>
+<text class="m" x="590.00" y="86" text-anchor="middle">100% = one core</text>
+<text class="t" x="24" y="134.5"><tspan x="24" dy="0">100 idle players</tspan></text>
+<text class="t v" x="248.00" y="113.50">0%</text>
+<path class="cs" d="M240.00,121 H250.00 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="4" data-x="240.00" data-w="14.00"/>
+<text class="t v" x="262.00" y="134.50">4%</text>
+<path class="mcg" d="M240.00,142 H246.50 a4.00,4.00 0 0 1 4.00,4.00 V156.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="3" data-x="240.00" data-w="10.50"/>
+<text class="t v" x="258.50" y="155.50">3%</text>
+<text class="t" x="24" y="204.5"><tspan x="24" dy="0">100 players move</tspan><tspan x="24" dy="16">(20 poses a second each)</tspan></text>
+<path class="agc" d="M240.00,178 H362.00 a4.00,4.00 0 0 1 4.00,4.00 V192.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="36" data-x="240.00" data-w="126.00"/>
+<text class="t v" x="374.00" y="191.50">36%</text>
+<path class="cs" d="M240.00,199 H271.00 a4.00,4.00 0 0 1 4.00,4.00 V213.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="10" data-x="240.00" data-w="35.00"/>
+<text class="t v" x="283.00" y="212.50">10%</text>
+<path class="mcg" d="M240.00,220 H390.00 a4.00,4.00 0 0 1 4.00,4.00 V234.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="44" data-x="240.00" data-w="154.00"/>
+<text class="t v" x="402.00" y="233.50">44%</text>
+<text class="t" x="24" y="282.5"><tspan x="24" dy="0">400 edits a second</tspan><tspan x="24" dy="16">(20 players)</tspan></text>
+<path class="agc" d="M240.00,256 H453.00 a4.00,4.00 0 0 1 4.00,4.00 V270.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="62" data-x="240.00" data-w="217.00"/>
+<text class="t v" x="465.00" y="269.50">62%</text>
+<path class="cs" d="M240.00,277 H243.00 a4.00,4.00 0 0 1 4.00,4.00 V291.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="2" data-x="240.00" data-w="7.00"/>
+<text class="t v" x="255.00" y="290.50">2%</text>
+<path class="mcg" d="M240.00,298 H323.50 a4.00,4.00 0 0 1 4.00,4.00 V312.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="25" data-x="240.00" data-w="87.50"/>
+<text class="t v" x="335.50" y="311.50">25%</text>
+<text class="t" x="24" y="360.5"><tspan x="24" dy="0">the same edits while</tspan><tspan x="24" dy="16">100 more players join</tspan></text>
+<path class="agc" d="M240.00,334 H603.50 a4.00,4.00 0 0 1 4.00,4.00 V348.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="105" data-x="240.00" data-w="367.50"/>
+<text class="t v" x="615.50" y="347.50">105%</text>
+<path class="cs" d="M240.00,355 H365.50 a4.00,4.00 0 0 1 4.00,4.00 V369.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="37" data-x="240.00" data-w="129.50"/>
+<text class="t v" x="377.50" y="368.50">37%</text>
+<path class="mcg" d="M240.00,376 H551.00 a4.00,4.00 0 0 1 4.00,4.00 V390.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="90" data-x="240.00" data-w="315.00"/>
+<text class="t v" x="563.00" y="389.50">90%</text>
+<text class="m" x="450.0" y="450" text-anchor="middle">CPU of the server (% of one core)</text>
+</svg>
