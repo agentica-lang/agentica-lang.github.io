@@ -1,6 +1,6 @@
 ---
 title: agentica-cube, a ClassiCube server in Agentica, measured
-description: agentica-cube is a ClassiCube server written in Agentica. 100 players join a flat world in 51 ms (median) and move at 38% of one core. Design, numbers, a comparison with a C and a C# server, limits.
+description: agentica-cube, a ClassiCube server in Agentica: its design, its benchmark numbers, and a side-by-side comparison with a C and a C# server.
 date: 2026-12-16T12:00:00Z
 draft: false
 tags: [performance, benchmark, networking, agentica-db]
