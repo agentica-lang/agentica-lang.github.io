@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308" role="img" aria-labelledby="t d">
+<title id="t">Latency p99 of the edits, three servers</title>
+<desc id="d">Horizontal bars of the p99 latency of the edits in milliseconds, for Agentica, cserver and MCGalaxy. 400 edits a second: 1, 47 and 42. The same edits while 100 players join: 2, 63 and 40.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .agc{fill:#257de0}.cs{fill:#f47230}.mcg{fill:#00b894}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .agc{fill:#338ced}.cs{fill:#e76624}.mcg{fill:#00a888}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="307" rx="8"/>
+<text class="t title" x="24" y="32">Latency p99 of the edits, three servers</text>
+<text class="m" x="24" y="53">Milliseconds, from the sender's clock to the receiver's</text>
+<rect class="agc" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Agentica</text>
+<rect class="cs" x="134" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="154" y="80">cserver</text>
+<rect class="mcg" x="236" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="256" y="80">MCGalaxy</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="246" data-tick="0"/>
+<text class="m" x="240.00" y="264" text-anchor="middle">0</text>
+<line class="grid" x1="300.00" y1="92" x2="300.00" y2="246" data-tick="10"/>
+<text class="m" x="300.00" y="264" text-anchor="middle">10</text>
+<line class="grid" x1="360.00" y1="92" x2="360.00" y2="246" data-tick="20"/>
+<text class="m" x="360.00" y="264" text-anchor="middle">20</text>
+<line class="grid" x1="420.00" y1="92" x2="420.00" y2="246" data-tick="30"/>
+<text class="m" x="420.00" y="264" text-anchor="middle">30</text>
+<line class="grid" x1="480.00" y1="92" x2="480.00" y2="246" data-tick="40"/>
+<text class="m" x="480.00" y="264" text-anchor="middle">40</text>
+<line class="grid" x1="540.00" y1="92" x2="540.00" y2="246" data-tick="50"/>
+<text class="m" x="540.00" y="264" text-anchor="middle">50</text>
+<line class="grid" x1="600.00" y1="92" x2="600.00" y2="246" data-tick="60"/>
+<text class="m" x="600.00" y="264" text-anchor="middle">60</text>
+<line class="grid" x1="660.00" y1="92" x2="660.00" y2="246" data-tick="70"/>
+<text class="m" x="660.00" y="264" text-anchor="middle">70</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="246"/>
+<text class="t" x="24" y="126.5"><tspan x="24" dy="0">400 edits a second</tspan><tspan x="24" dy="16">(20 players)</tspan></text>
+<path class="agc" d="M240.00,100 H242.00 a4.00,4.00 0 0 1 4.00,4.00 V114.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="1" data-x="240.00" data-w="6.00"/>
+<text class="t v" x="254.00" y="113.50">1 ms</text>
+<path class="cs" d="M240.00,121 H518.00 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="47" data-x="240.00" data-w="282.00"/>
+<text class="t v" x="530.00" y="134.50">47 ms</text>
+<path class="mcg" d="M240.00,142 H488.00 a4.00,4.00 0 0 1 4.00,4.00 V156.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="42" data-x="240.00" data-w="252.00"/>
+<text class="t v" x="500.00" y="155.50">42 ms</text>
+<text class="t" x="24" y="204.5"><tspan x="24" dy="0">the same edits while</tspan><tspan x="24" dy="16">100 more players join</tspan></text>
+<path class="agc" d="M240.00,178 H248.00 a4.00,4.00 0 0 1 4.00,4.00 V192.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Agentica" data-value="2" data-x="240.00" data-w="12.00"/>
+<text class="t v" x="260.00" y="191.50">2 ms</text>
+<path class="cs" d="M240.00,199 H614.00 a4.00,4.00 0 0 1 4.00,4.00 V213.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="cserver" data-value="63" data-x="240.00" data-w="378.00"/>
+<text class="t v" x="626.00" y="212.50">63 ms</text>
+<path class="mcg" d="M240.00,220 H476.00 a4.00,4.00 0 0 1 4.00,4.00 V234.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="MCGalaxy" data-value="40" data-x="240.00" data-w="240.00"/>
+<text class="t v" x="488.00" y="233.50">40 ms</text>
+<text class="m" x="450.0" y="294" text-anchor="middle">Latency p99 of the edits (ms)</text>
+</svg>
