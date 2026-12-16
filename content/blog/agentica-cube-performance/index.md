@@ -26,8 +26,22 @@ Each connection has its own tasks. All of them talk to one room, an actor that o
 - **One room.** A join must read the level and register for later changes in one step, and one mailbox gives that order for free. Deciding who gets which packet is pure code; the room only sends, and encodes a broadcast once.
 - **The level is an immutable value.** A snapshot costs nothing and nobody changes it under a reader. Setting one byte of a flat 4 MiB array would copy it, so the level is a map of rows of 256 blocks: 100,000 edits took about 0.27 s, and joining the rows in wire order about 9 ms.
 - **A join gets one shared snapshot.** It is compressed once, and a join also gets the final state of each block changed since: not a log, so what is kept is bounded. After 512 changed blocks a task makes a new snapshot outside the room. Before this, each join compressed the level again: 100 players at once took 3.9 s of CPU, and now take 0.25 s.
-- **Poses are collected and sent every 50 ms.** A pose may be dropped, an edit or a chat message never: if the room does not take it in 5 seconds, the player is disconnected ("server busy").
+- **Poses are collected and sent every 50 ms.** What may be dropped, and what may not, is in the table below.
 - **Saving is a task apart.** Only the rows that changed are saved, so the room never waits for the disk.
+
+![Horizontal bars of the CPU of the server when 100 players join at once: 3.9 seconds before the shared snapshot, 0.25 seconds after.](cube-snapshot-before-after.svg)
+
+*CPU time of the server when 100 players join at once: 3.9 s before the shared snapshot, 0.25 s after. That is about 16 times less CPU, or 94% less (both numbers are rounded).*
+
+What the room may drop, and what it may not:
+
+| What | May it be dropped? | What happens |
+| --- | --- | --- |
+| Poses | Yes | They are collected and sent every 50 ms, and a pose may be dropped. |
+| Edits | No | Never dropped silently: if the room does not take an edit from a player in 5 seconds, the player is disconnected ("server busy"). |
+| Chat messages | No | The same rule as the edits. |
+| Saving the world | Not applicable | A task apart: only the rows that changed are saved, so the room never waits for the disk. |
+| Making a new snapshot | Not applicable | A task apart, outside the room, after 512 changed blocks. |
 
 ## How the benchmark measures
 
@@ -58,6 +72,10 @@ The time from the connection until the player has the level. With 20 and 100 pla
 | | CPU of the server (ms) | 240 | 260 |
 | | peak memory (MiB) | 57 | 83 |
 
+![Horizontal bars of the time to get the level, in milliseconds, for a flat and a classic world, with 1, 20 and 100 players joining at once.](cube-join-time.svg)
+
+*Time to get the level, in ms (median of 3 runs), and the slowest of the 100. With 20 and 100 players, they all connect at once.*
+
 The level is 5 KiB compressed for the flat world and about 196 KB for the classic one. Making the classic world takes about 110 ms. From its start, the server accepts players after about 0.3 s with a new flat world and 0.5 s with a classic one.
 
 ### Moving and building
@@ -76,12 +94,24 @@ The level is 5 KiB compressed for the flat world and about 196 KB for the classi
 | | latency p99 of the edits (ms) | 5 | 4 |
 | | slowest join (ms) | 51 | 39 |
 
+![Horizontal bars of the CPU of the server in percent of one core, for a flat and a classic world, in four scenarios.](cube-cpu-by-scenario.svg)
+
+*CPU of the server, in % of one core: 100% is one core, so 112% is more than one core. The benchmark gives one figure for 100 idle players, under 1%, not one for each world, so it is drawn as one marker.*
+
+![Horizontal bars of the p99 latency in milliseconds, for a flat and a classic world, in three scenarios.](cube-latency-p99.svg)
+
+*Latency p99, in ms. In the last scenario it is the latency of the edits. Poses are sent every 50 ms, so a p99 of 54 ms is that period and a little more.*
+
+![Horizontal bars of the peak memory of the server in MiB, for a flat and a classic world, in three scenarios.](cube-peak-memory.svg)
+
+*Peak memory of the server. It changes a lot between runs, because the collector runs when it runs.*
+
+The tables above have every number of these charts, and the slowest join and the latency of the edits while 100 players join.
+
 More from the same runs:
 
 - 100 idle players cost under 1% of a core.
 - Every edit arrived in every run.
-- Poses are sent every 50 ms, which is their latency: the p99 of 54 ms is that period and a little more.
-- Memory changes a lot between runs: the collector runs when it runs.
 
 ## What the numbers mean
 
@@ -109,7 +139,14 @@ The benchmark names three things that could be faster. They are not done, becaus
 2. `decode_pose` reads each number through `Binary.read_i16_be`, a fifth of the steps. Reading the two bytes directly would be cheaper.
 3. Each edit is one send for each player. Gathering those of a tick would save much of that CPU, and cost up to 50 ms of latency.
 
-The ideas, in no order and none decided: the Classic Protocol Extensions (CPE), accounts and the public server list, the web client, a RocksDB store, commands and operators, water that flows, several worlds and backups.
+The ideas for the server, in no order and none decided: the Classic Protocol Extensions (CPE), accounts and the public server list, the web client, a RocksDB store, commands and operators, water that flows, several worlds and backups.
+
+Ideas for the benchmark. They are ideas, not plans, and nothing in them is measured yet:
+
+- A comparison with a ClassiCube server written in C and one written in C#, on the same machine, with the same map and the same synthetic clients.
+- A long run, of hours.
+- Several worlds, each with its own room actor, to see how the VM uses several cores.
+- GC and scheduler metrics in the benchmark.
 
 ## Run it yourself
 

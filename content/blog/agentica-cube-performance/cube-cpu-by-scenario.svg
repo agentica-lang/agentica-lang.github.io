@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" width="720" height="414" role="img" aria-labelledby="t d">
+<title id="t">CPU of the server by scenario</title>
+<desc id="d">Horizontal bars of the CPU of the server in percent of one core, for a flat and a classic world. 100 idle players: under 1 percent. 100 players moving: 38 flat, 36 classic. 400 edits a second: 61 flat, 53 classic. The same edits while 100 players join: 98 flat, 112 classic.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .flat{fill:#257de0}.classic{fill:#f47230}
+    .before{fill:#767676}.after{fill:#6a4ce2}
+    .ring{fill:#ffffff;stroke:#1f2328;stroke-width:2}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .flat{fill:#338ced}.classic{fill:#e76624}
+      .before{fill:#9c9c9c}.after{fill:#9887ef}
+      .ring{fill:#191919;stroke:#e6edf3}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="413" rx="8"/>
+<text class="t title" x="24" y="32">CPU of the server by scenario</text>
+<text class="m" x="24" y="53">Percent of one core: 100% is one core</text>
+<rect class="flat" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Flat world</text>
+<rect class="classic" x="146" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="166" y="80">Classic world</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="352"/>
+<text class="m" x="240.00" y="370" text-anchor="middle">0</text>
+<line class="grid" x1="310.00" y1="92" x2="310.00" y2="352"/>
+<text class="m" x="310.00" y="370" text-anchor="middle">20</text>
+<line class="grid" x1="380.00" y1="92" x2="380.00" y2="352"/>
+<text class="m" x="380.00" y="370" text-anchor="middle">40</text>
+<line class="grid" x1="450.00" y1="92" x2="450.00" y2="352"/>
+<text class="m" x="450.00" y="370" text-anchor="middle">60</text>
+<line class="grid" x1="520.00" y1="92" x2="520.00" y2="352"/>
+<text class="m" x="520.00" y="370" text-anchor="middle">80</text>
+<line class="grid" x1="590.00" y1="92" x2="590.00" y2="352"/>
+<text class="m" x="590.00" y="370" text-anchor="middle">100</text>
+<line class="grid" x1="660.00" y1="92" x2="660.00" y2="352"/>
+<text class="m" x="660.00" y="370" text-anchor="middle">120</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="352"/>
+<line class="ref" x1="590.00" y1="92" x2="590.00" y2="352"/>
+<text class="m" x="590.00" y="86" text-anchor="middle">100% = one core</text>
+<text class="t" x="24" y="124.0"><tspan x="24" dy="0">100 idle players</tspan></text>
+<circle class="ring" cx="243.50" cy="119.50" r="5" data-name="idle upper bound" data-value="1" data-x="243.50"/>
+<text class="t" x="255.50" y="124.00">&lt; 1%</text>
+<text class="t" x="24" y="181.0"><tspan x="24" dy="0">100 players move</tspan><tspan x="24" dy="16">(20 poses a second each)</tspan></text>
+<path class="flat" d="M240.00,165 H369.00 a4.00,4.00 0 0 1 4.00,4.00 V179.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="38" data-x="240.00" data-w="133.00"/>
+<text class="t v" x="381.00" y="178.5">38%</text>
+<path class="classic" d="M240.00,186 H362.00 a4.00,4.00 0 0 1 4.00,4.00 V200.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="36" data-x="240.00" data-w="126.00"/>
+<text class="t v" x="374.00" y="199.5">36%</text>
+<text class="t" x="24" y="246.0"><tspan x="24" dy="0">400 edits a second</tspan><tspan x="24" dy="16">(20 players)</tspan></text>
+<path class="flat" d="M240.00,230 H449.50 a4.00,4.00 0 0 1 4.00,4.00 V244.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="61" data-x="240.00" data-w="213.50"/>
+<text class="t v" x="461.50" y="243.5">61%</text>
+<path class="classic" d="M240.00,251 H421.50 a4.00,4.00 0 0 1 4.00,4.00 V265.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="53" data-x="240.00" data-w="185.50"/>
+<text class="t v" x="433.50" y="264.5">53%</text>
+<text class="t" x="24" y="311.0"><tspan x="24" dy="0">the same edits while</tspan><tspan x="24" dy="16">100 more players join</tspan></text>
+<path class="flat" d="M240.00,295 H579.00 a4.00,4.00 0 0 1 4.00,4.00 V309.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="98" data-x="240.00" data-w="343.00"/>
+<text class="t v" x="591.00" y="308.5">98%</text>
+<path class="classic" d="M240.00,316 H628.00 a4.00,4.00 0 0 1 4.00,4.00 V330.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="112" data-x="240.00" data-w="392.00"/>
+<text class="t v" x="640.00" y="329.5">112%</text>
+<text class="m" x="450.0" y="400" text-anchor="middle">CPU of the server (% of one core)</text>
+</svg>
