@@ -1,6 +1,6 @@
 ---
 title: agentica-cube, a ClassiCube server in Agentica, measured
-description: agentica-cube, a ClassiCube server in Agentica: its design, its benchmark numbers, and a side-by-side comparison with a C and a C# server.
+description: "agentica-cube, a ClassiCube server in Agentica: its design, its benchmark numbers, and a side-by-side comparison with a C and a C# server."
 date: 2026-12-16T12:00:00Z
 draft: false
 tags: [performance, benchmark, networking, agentica-db]
