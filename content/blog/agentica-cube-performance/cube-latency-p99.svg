@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 349" width="720" height="349" role="img" aria-labelledby="t d">
+<title id="t">Latency p99 by scenario</title>
+<desc id="d">Horizontal bars of the p99 latency in milliseconds, for a flat and a classic world. 100 players move: 54 flat, 54 classic. 400 edits a second: 2 flat, 2 classic. The same edits while 100 more players join: 5 flat, 4 classic.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .flat{fill:#257de0}.classic{fill:#f47230}
+    .before{fill:#767676}.after{fill:#6a4ce2}
+    .ring{fill:#ffffff;stroke:#1f2328;stroke-width:2}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .flat{fill:#338ced}.classic{fill:#e76624}
+      .before{fill:#9c9c9c}.after{fill:#9887ef}
+      .ring{fill:#191919;stroke:#e6edf3}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="348" rx="8"/>
+<text class="t title" x="24" y="32">Latency p99 by scenario</text>
+<text class="m" x="24" y="53">Poses are sent every 50 ms, which is their latency</text>
+<rect class="flat" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="44" y="80">Flat world</text>
+<rect class="classic" x="146" y="68" width="14" height="14" rx="3"/>
+<text class="t" x="166" y="80">Classic world</text>
+<line class="grid" x1="240.00" y1="92" x2="240.00" y2="287"/>
+<text class="m" x="240.00" y="305" text-anchor="middle">0</text>
+<line class="grid" x1="310.00" y1="92" x2="310.00" y2="287"/>
+<text class="m" x="310.00" y="305" text-anchor="middle">10</text>
+<line class="grid" x1="380.00" y1="92" x2="380.00" y2="287"/>
+<text class="m" x="380.00" y="305" text-anchor="middle">20</text>
+<line class="grid" x1="450.00" y1="92" x2="450.00" y2="287"/>
+<text class="m" x="450.00" y="305" text-anchor="middle">30</text>
+<line class="grid" x1="520.00" y1="92" x2="520.00" y2="287"/>
+<text class="m" x="520.00" y="305" text-anchor="middle">40</text>
+<line class="grid" x1="590.00" y1="92" x2="590.00" y2="287"/>
+<text class="m" x="590.00" y="305" text-anchor="middle">50</text>
+<line class="grid" x1="660.00" y1="92" x2="660.00" y2="287"/>
+<text class="m" x="660.00" y="305" text-anchor="middle">60</text>
+<line class="axis" x1="240" y1="92" x2="240" y2="287"/>
+<text class="t" x="24" y="116.0"><tspan x="24" dy="0">100 players move</tspan><tspan x="24" dy="16">(poses)</tspan></text>
+<path class="flat" d="M240.00,100 H614.00 a4.00,4.00 0 0 1 4.00,4.00 V114.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="54" data-x="240.00" data-w="378.00"/>
+<text class="t v" x="626.00" y="113.5">54 ms</text>
+<path class="classic" d="M240.00,121 H614.00 a4.00,4.00 0 0 1 4.00,4.00 V135.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="54" data-x="240.00" data-w="378.00"/>
+<text class="t v" x="626.00" y="134.5">54 ms</text>
+<text class="t" x="24" y="181.0"><tspan x="24" dy="0">400 edits a second</tspan><tspan x="24" dy="16">(20 players)</tspan></text>
+<path class="flat" d="M240.00,165 H250.00 a4.00,4.00 0 0 1 4.00,4.00 V179.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="2" data-x="240.00" data-w="14.00"/>
+<text class="t v" x="262.00" y="178.5">2 ms</text>
+<path class="classic" d="M240.00,186 H250.00 a4.00,4.00 0 0 1 4.00,4.00 V200.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="2" data-x="240.00" data-w="14.00"/>
+<text class="t v" x="262.00" y="199.5">2 ms</text>
+<text class="t" x="24" y="246.0"><tspan x="24" dy="0">the same edits while</tspan><tspan x="24" dy="16">100 more players join</tspan></text>
+<path class="flat" d="M240.00,230 H271.00 a4.00,4.00 0 0 1 4.00,4.00 V244.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Flat world" data-value="5" data-x="240.00" data-w="35.00"/>
+<text class="t v" x="283.00" y="243.5">5 ms</text>
+<path class="classic" d="M240.00,251 H264.00 a4.00,4.00 0 0 1 4.00,4.00 V265.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Classic world" data-value="4" data-x="240.00" data-w="28.00"/>
+<text class="t v" x="276.00" y="264.5">4 ms</text>
+<text class="m" x="450.0" y="335" text-anchor="middle">Latency p99 (ms)</text>
+</svg>

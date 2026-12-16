@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 266" width="720" height="266" role="img" aria-labelledby="t d">
+<title id="t">CPU of the server when 100 players join at once</title>
+<desc id="d">Horizontal bars of the CPU time of the server, in seconds, when 100 players join at once. Before: 3.9 seconds, because each join compressed the level again. After: 0.25 seconds, with one compressed snapshot shared by all. About 16 times less CPU, 94 percent less.</desc>
+<style>
+    .bg{fill:#ffffff;stroke:#d8dee4}
+    .t{fill:#1f2328}.m{fill:#59636e}
+    .grid{stroke:#e6e9ed;stroke-width:1}
+    .axis{stroke:#9aa3ad;stroke-width:1}
+    .ref{stroke:#59636e;stroke-width:1.5;stroke-dasharray:6 4}
+    .flat{fill:#257de0}.classic{fill:#f47230}
+    .before{fill:#767676}.after{fill:#6a4ce2}
+    .ring{fill:#ffffff;stroke:#1f2328;stroke-width:2}
+    .v{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919;stroke:#2d333b}
+      .t{fill:#e6edf3}.m{fill:#9198a1}
+      .grid{stroke:#2a2f36}
+      .axis{stroke:#5a626b}
+      .ref{stroke:#9198a1}
+      .flat{fill:#338ced}.classic{fill:#e76624}
+      .before{fill:#9c9c9c}.after{fill:#9887ef}
+      .ring{fill:#191919;stroke:#e6edf3}
+      .v{stroke:#191919}
+    }
+    text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px}
+    .title{font-size:17px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="719" height="265" rx="8"/>
+<text class="t title" x="24" y="32">CPU of the server when 100 players join at once</text>
+<text class="m" x="24" y="53">Before and after one shared snapshot for all joins</text>
+<line class="grid" x1="240.00" y1="84" x2="240.00" y2="204"/>
+<text class="m" x="240.00" y="222" text-anchor="middle">0</text>
+<line class="grid" x1="345.00" y1="84" x2="345.00" y2="204"/>
+<text class="m" x="345.00" y="222" text-anchor="middle">1</text>
+<line class="grid" x1="450.00" y1="84" x2="450.00" y2="204"/>
+<text class="m" x="450.00" y="222" text-anchor="middle">2</text>
+<line class="grid" x1="555.00" y1="84" x2="555.00" y2="204"/>
+<text class="m" x="555.00" y="222" text-anchor="middle">3</text>
+<line class="grid" x1="660.00" y1="84" x2="660.00" y2="204"/>
+<text class="m" x="660.00" y="222" text-anchor="middle">4</text>
+<line class="axis" x1="240" y1="84" x2="240" y2="204"/>
+<text class="t" x="24" y="89.5"><tspan x="24" dy="0">Before</tspan><tspan x="24" dy="16">each join compresses</tspan><tspan x="24" dy="16">the level again</tspan></text>
+<path class="before" d="M240.00,92 H645.50 a4.00,4.00 0 0 1 4.00,4.00 V106.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="Before" data-value="3.9" data-x="240.00" data-w="409.50"/>
+<text class="t v" x="657.50" y="105.5">3.9 s</text>
+<text class="t" x="24" y="157.5"><tspan x="24" dy="0">After</tspan><tspan x="24" dy="16">one shared snapshot</tspan></text>
+<path class="after" d="M240.00,152 H262.25 a4.00,4.00 0 0 1 4.00,4.00 V166.00 a4.00,4.00 0 0 1 -4.00,4.00 H240.00 Z" data-name="After" data-value="0.25" data-x="240.00" data-w="26.25"/>
+<text class="t v" x="274.25" y="165.5">0.25 s</text>
+<text class="m" x="450.0" y="252" text-anchor="middle">CPU time of the server (seconds)</text>
+</svg>
