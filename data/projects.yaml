@@ -16,6 +16,9 @@ nav:
   - name: Team
     name_es: Equipo
     url: /team/
+  - name: FAQ
+    name_es: Preguntas frecuentes
+    url: /faq/
   - name: GitHub
     name_es: GitHub
     url: https://github.com/agentica-lang
