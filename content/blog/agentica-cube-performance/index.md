@@ -214,11 +214,22 @@ The server has known limits ([docs/limits.md](https://github.com/agentica-lang/a
 - A crash loses the edits since the last save, 5 seconds by default.
 - Water and lava do not flow, and there are no commands.
 
-The benchmark names three things that could be faster. They are not done, because with at most 127 players there is room to spare:
+**Update, December 17:** two of the three things the benchmark named as could be faster are now done ([agentica-cube#24](https://github.com/agentica-lang/agentica-cube/pull/24)), plus a third of the same kind. Each row is a full run after that change, on the same machine and Agentica 0.46.0. The first row is the comparison above. CPU is the median of 3 runs, with their range.
 
-1. `Crowds.poses_for` filters the list of poses once for each player, about a third of the steps of a profile with 100 players moving. Joining them once, and leaving out each player's own 10 bytes, would stop the cost from growing with the square of the players.
-2. `decode_pose` reads each number through `Binary.read_i16_be`, a fifth of the steps. Reading the two bytes directly would be cheaper.
-3. Each edit is one send for each player. Gathering those of a tick would save much of that CPU, and cost up to 50 ms of latency.
+| After | 100 players move: CPU (% of a core) | VM steps of the server (profile) |
+|---|---:|---:|
+| the comparison above | 36 | |
+| the tick joins the poses once, and a mover gets the bytes before and after its own | 33 (30–35) | 29.1 million |
+| the numbers of a packet are read by index, not through `std/binary` | 32 (31–34) | 24.8 million |
+| they are written the same way, and a pose packet is one list of its 10 bytes | 32 (27–33) | 23.3 million |
+
+- **Sending the poses:** the tick used to filter the list of poses once for each player, a third of the steps, and that cost grew with the square of the players. It is now 2%.
+- **Reading and writing:** reading a pose went from a fifth of the steps to 6%, and writing the pose packets from 13% to 7%.
+- **The CPU gain is small**, near the noise between runs. At this load most of the CPU is outside the VM's steps: native calls, the garbage collector, system calls and the outbox of each connection. Latency and memory are within noise. The tables above are from before these changes.
+
+We also tried pub/sub for the poses: each player's task kept the latest pose of every other player and sent them every X ms. It cost more, 83% of a core with X = 50 ms and 112% with X = 25 ms, because each of the 100 tasks still read the poses of all the others, and 100 timers cost 11% with nobody moving. It was not kept.
+
+Left: each edit is one send for each player. Gathering those of a tick would save much of that CPU, and cost up to 50 ms of latency.
 
 The ideas for the server, in no order and none decided: the Classic Protocol Extensions (CPE), accounts and the public server list, the web client, a RocksDB store, commands and operators, water that flows, several worlds and backups.
 
