@@ -1,0 +1,12 @@
+{{- /* A video of the page bundle: src and poster are resource names, caption is optional text. */ -}}
+{{- $src := .Page.Resources.Get (.Get "src") -}}
+{{- $poster := "" -}}{{ with .Get "poster" }}{{ with $.Page.Resources.Get . }}{{ $poster = .RelPermalink }}{{ end }}{{ end -}}
+{{- if not $src }}{{ errorf "video: no resource %q in %s" (.Get "src") .Page.File.Path }}{{ end -}}
+<figure class="video">
+<video controls muted playsinline preload="metadata"{{ with $poster }} poster="{{ . }}"{{ end }}{{ with .Get "width" }} width="{{ . }}"{{ end }} style="max-width:100%;max-height:80vh;height:auto">
+<source src="{{ $src.RelPermalink }}" type="video/mp4">
+</video>
+{{- with .Get "caption" }}
+<figcaption>{{ . }}</figcaption>
+{{- end }}
+</figure>
