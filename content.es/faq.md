@@ -2,7 +2,7 @@
 title: Preguntas frecuentes
 weight: 4
 description: Preguntas frecuentes sobre Agentica, el lenguaje con tipos estáticos para agentes de IA y humanos, y por qué está hecho así.
-source_hash: "87269603af1c"
+source_hash: "0792bc0dd057"
 ---
 
 # Preguntas frecuentes
@@ -29,7 +29,7 @@ Además, da control sobre la ejecución, la concurrencia, la gestión de memoria
 
 ## 4. ¿Por qué la VM no está escrita en Rust?
 
-¿Sabías que incluso la infraestructura de inferencia de IA de SpaceX tiene ingeniería en C/C++?
+¿Sabías que SpaceX reescribió su stack de inferencia y entrenamiento de IA en C y un poco de C++?
 
 En fin, mira [agentica-lang/agentica-micro](https://github.com/agentica-lang/agentica-micro): una VM con menos funciones, pero en tu querido Rust (para microcontroladores, WASI y x86/arm64).
 
