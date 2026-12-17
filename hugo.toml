@@ -54,10 +54,12 @@ disableKinds = ["taxonomy", "term"]
   # The accounts of the footer, one table each. A name needs assets/icons/<name>.svg and a social_<name> word in i18n.
   [params.social.x]
     url = "https://x.com/agentica_lang"
+  [params.social.discord]
+    url = "https://discord.gg/wbNcpXYEJ4"
 
   # The Organization node of the home page's JSON-LD: the theme's sameAs default is only the GitHub org, so list the accounts here too.
   [params.organization]
-    sameAs = ["https://github.com/agentica-lang", "https://x.com/agentica_lang"]
+    sameAs = ["https://github.com/agentica-lang", "https://x.com/agentica_lang", "https://discord.gg/wbNcpXYEJ4"]
 
   # The SoftwareSourceCode node of the home page's JSON-LD.
   [params.software]
