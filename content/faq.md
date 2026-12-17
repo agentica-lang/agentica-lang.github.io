@@ -28,7 +28,7 @@ Also, to have control over execution, concurrency, memory management, native int
 
 ## 4. Why isn't the VM written in Rust?
 
-Did you know that SpaceX rewrote their AI inference/training stack in C and a bit of C++?
+Did you know that SpaceX [rewrote](https://x.com/elonmusk/status/2120088070443655190) their AI inference and RL stack in C/C++?
 
 Whatever, check [agentica-lang/agentica-micro](https://github.com/agentica-lang/agentica-micro) for a less featured VM, but in your beloved Rust (for microcontrollers, WASI and x86/arm64).
 
