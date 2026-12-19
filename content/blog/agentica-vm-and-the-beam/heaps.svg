@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d">
+<title id="t">Where values live</title><desc id="d">Agentica: each task has frames and a young memory, and all tasks share one heap, which is collected with all threads stopped. BEAM: each process has its own stack, young heap and old heap, collected on its own; binaries over 64 bytes and literals are shared.</desc>
+<style>
+ .bg{fill:#fff;stroke:#d8dee4}.t{fill:#1f2328}.m{fill:#59636e}.grid{stroke:#e6e9ed}.axis{stroke:#9aa3ad}
+ .a{fill:#257de0}.e{fill:#f47230}.as{fill:#e4effc;stroke:#257de0}.es{fill:#feeee5;stroke:#f47230}.p{fill:#f6f8fa;stroke:#d8dee4}
+ .al{stroke:#257de0;fill:none}.el{stroke:#f47230;fill:none}.ring{stroke:#fff;stroke-width:2}.lane{stroke:#d8dee4;stroke-width:14;stroke-linecap:round}
+ @media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:#2d333b}.t{fill:#e6edf3}.m{fill:#9198a1}.grid{stroke:#2a2f36}.axis{stroke:#5a626b}
+ .a{fill:#338ced}.e{fill:#e76624}.as{fill:#14283f;stroke:#338ced}.es{fill:#3a2116;stroke:#e76624}.p{fill:#20242a;stroke:#2d333b}
+ .al{stroke:#338ced}.el{stroke:#e76624}.ring{stroke:#191919}.lane{stroke:#2d333b}}
+ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}.h{font-size:18px;font-weight:600}.b{font-weight:600}.s{font-size:13px}
+</style>
+<defs><marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a" d="M0,0L8,4L0,8Z"/></marker><marker id="me" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="e" d="M0,0L8,4L0,8Z"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="719" height="419" rx="8" />
+<text class="t h" x="24" y="34" text-anchor="start">Where values live</text>
+<text class="m" x="24" y="56" text-anchor="start">Three tasks in the Agentica VM, three processes in the BEAM.</text>
+<rect class="p" x="24" y="74" width="324" height="330" rx="10" />
+<text class="t b" x="40" y="100" text-anchor="start">Agentica</text>
+<rect class="p" x="372" y="74" width="324" height="330" rx="10" />
+<text class="t b" x="388" y="100" text-anchor="start">BEAM</text>
+<rect class="as" x="40" y="116" width="92" height="118" rx="8" />
+<text class="t b" x="86" y="138" text-anchor="middle">Task 1</text>
+<text class="m s" x="86" y="158" text-anchor="middle">frames</text>
+<rect class="as" x="48" y="170" width="76" height="54" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="86" y="193" text-anchor="middle">young</text>
+<text class="t s" x="86" y="210" text-anchor="middle">memory</text>
+<line class="al" stroke-width="2" x1="86" y1="236" x2="86" y2="282" marker-end="url(#ma)"/>
+<rect class="as" x="140" y="116" width="92" height="118" rx="8" />
+<text class="t b" x="186" y="138" text-anchor="middle">Task 2</text>
+<text class="m s" x="186" y="158" text-anchor="middle">frames</text>
+<rect class="as" x="148" y="170" width="76" height="54" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="186" y="193" text-anchor="middle">young</text>
+<text class="t s" x="186" y="210" text-anchor="middle">memory</text>
+<line class="al" stroke-width="2" x1="186" y1="236" x2="186" y2="282" marker-end="url(#ma)"/>
+<rect class="as" x="240" y="116" width="92" height="118" rx="8" />
+<text class="t b" x="286" y="138" text-anchor="middle">Task 3</text>
+<text class="m s" x="286" y="158" text-anchor="middle">frames</text>
+<rect class="as" x="248" y="170" width="76" height="54" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="286" y="193" text-anchor="middle">young</text>
+<text class="t s" x="286" y="210" text-anchor="middle">memory</text>
+<line class="al" stroke-width="2" x1="286" y1="236" x2="286" y2="282" marker-end="url(#ma)"/>
+<text class="t s" x="136" y="264" text-anchor="middle">survivors</text>
+<text class="t s" x="236" y="264" text-anchor="middle">sent values</text>
+<rect class="as" x="40" y="286" width="292" height="100" rx="8" />
+<text class="t b" x="186" y="314" text-anchor="middle">One shared heap</text>
+<text class="t s" x="186" y="337" text-anchor="middle">every scheduler reads the same values</text>
+<text class="m s" x="186" y="360" text-anchor="middle">collected with all threads stopped</text>
+<rect class="es" x="388" y="116" width="92" height="174" rx="8" />
+<text class="t b" x="434" y="138" text-anchor="middle">Process 1</text>
+<text class="m s" x="434" y="158" text-anchor="middle">stack</text>
+<rect class="es" x="396" y="170" width="76" height="50" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="434" y="192" text-anchor="middle">young</text>
+<text class="t s" x="434" y="209" text-anchor="middle">heap</text>
+<rect class="es" x="396" y="230" width="76" height="50" rx="6" />
+<text class="t s" x="434" y="260" text-anchor="middle">old heap</text>
+<rect class="es" x="488" y="116" width="92" height="174" rx="8" />
+<text class="t b" x="534" y="138" text-anchor="middle">Process 2</text>
+<text class="m s" x="534" y="158" text-anchor="middle">stack</text>
+<rect class="es" x="496" y="170" width="76" height="50" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="534" y="192" text-anchor="middle">young</text>
+<text class="t s" x="534" y="209" text-anchor="middle">heap</text>
+<rect class="es" x="496" y="230" width="76" height="50" rx="6" />
+<text class="t s" x="534" y="260" text-anchor="middle">old heap</text>
+<rect class="es" x="588" y="116" width="92" height="174" rx="8" />
+<text class="t b" x="634" y="138" text-anchor="middle">Process 3</text>
+<text class="m s" x="634" y="158" text-anchor="middle">stack</text>
+<rect class="es" x="596" y="170" width="76" height="50" rx="6" stroke-dasharray="5 4"/>
+<text class="t s" x="634" y="192" text-anchor="middle">young</text>
+<text class="t s" x="634" y="209" text-anchor="middle">heap</text>
+<rect class="es" x="596" y="230" width="76" height="50" rx="6" />
+<text class="t s" x="634" y="260" text-anchor="middle">old heap</text>
+<text class="m s" x="534" y="312" text-anchor="middle">each heap is collected on its own</text>
+<rect class="es" x="388" y="326" width="292" height="60" rx="8" />
+<text class="t b" x="534" y="351" text-anchor="middle">Shared area</text>
+<text class="t s" x="534" y="371" text-anchor="middle">binaries over 64 bytes, literals</text>
+</svg>
