@@ -40,7 +40,7 @@ The program sends the same list to a second task, which answers with one number:
 | 10,000 | 1.29 µs | 45.1 µs |
 | 100,000 | 1.31 µs | 1,536 µs |
 
-With one number the BEAM is a little faster. The test favors Agentica in two ways. The same list is sent many times, so its one copy into the shared heap does not show; a list made new for each message pays for the part that is still young. And each language uses its own list: Agentica keeps numbers side by side, while an Erlang list is a chain of cells, which costs more to copy. An Erlang program that sends a large binary instead does not copy it.
+With one number the BEAM is a little faster in these programs, where each wait in Agentica also has a timeout. The test favors Agentica in two ways. The same list is sent many times, so its one copy into the shared heap does not show; a list made new for each message pays for the part that is still young. And each language uses its own list: Agentica keeps numbers side by side, while an Erlang list is a chain of cells, which costs more to copy. An Erlang program that sends a large binary instead does not copy it.
 
 ## What a collection stops
 
@@ -62,7 +62,7 @@ To see it, one task sleeps 1 ms, 4,000 times, and notes how long each sleep real
 | | p99.9 | 44.3 ms | 4.9 ms |
 | | Sleeps over 20 ms, of 4,000 | 44 | 0 |
 
-With little live data both stay in single digits. With a lot of it, Agentica has sleeps that the BEAM does not have at all, and its collector explains them. One more run with the collector's trace on had 51 sleeps over 20 ms and 64 collections that stopped all threads, some of them while the maps were built. The longest stop was 35 ms, and all of them together took 13.7% of the run. The trace does not tie each sleep to one collection, but nothing else in the program waits that long.
+With little live data both stay in single digits. With a lot of it, Agentica has long sleeps that the BEAM does not have at all, and the stops of its collector are the likely cause. One more run with the collector's trace on had 51 sleeps over 20 ms and 64 collections that stopped all threads. The longest stop was 35 ms, and together they took 13.7% of the whole process time, which includes building the maps. The trace does not tie each sleep to one collection, and the longest sleep, 46 ms, is longer than any one stop, so waiting for a turn adds to it.
 
 The busy tasks also did more in the BEAM: 1.74 million updates a second in the large case, against 1.00 million.
 
@@ -95,22 +95,22 @@ Some of these rows follow from the memory model:
 
 - **Tables.** An `ATS.get` gives a reference to the value in the shared heap. An ETS lookup copies the object into the heap of the process, which keeps that heap independent.
 - **Backpressure.** A queue of references keeps every value in it alive. A channel with a capacity makes a fast sender wait; one without can grow without limit, like an Erlang mailbox.
-- **Failure.** In both, a crash ends the task and, through links, the tasks tied to it. The BEAM can then drop the whole heap of the process, while in Agentica the values that were in the shared heap wait for its next collection.
+- **Failure.** In both, a crash ends the task and, through links, the tasks tied to it that do not trap exits. The BEAM can then drop the whole heap of the process, while in Agentica the values that were in the shared heap wait for its next collection.
 
 Others are a matter of age. OTP has decades of production use, supervision trees, release handling and tools to look inside a running system. Agentica's supervisor is small, and a call to an actor that crashes waits for its timeout, where `gen_server:call` learns of it at once.
 
 ## Why not a heap per task
 
-We looked at it in [agentica#1695](https://github.com/agentica-lang/agentica/issues/1695). It would end the pauses that stop every thread, and make each send and each table read cost as much as the size of the value. We kept the shared heap and put the young memory in front of it, so most values die before the shared collector sees them. It took the pauses of the compiler checking itself from 1,321 ms to 423 ms in total ([numbers](/blog/young-memory-in-the-agentica-vm/#the-numbers)).
+We looked at it in [agentica#1695](https://github.com/agentica-lang/agentica/issues/1695). It would end the pauses that stop every thread, but a send would copy what the value holds, and so would a read from a table kept outside those heaps. We kept the shared heap and put the young memory in front of it, so most values die before the shared collector sees them. It took the pauses of the compiler checking itself from 1,321 ms to 423 ms in total ([numbers](/blog/young-memory-in-the-agentica-vm/#the-numbers)).
 
-It does not help a program whose data lives on, as the 200,000 entry case shows. The issue is still open.
+It does not remove the pauses of a program whose data lives on: the 200,000 entry case ran with it on. The issue is still open.
 
 ## How it was measured
 
 - Agentica 0.46.0, the Linux x86_64 release binary, and Erlang/OTP 29.0.5 with its JIT. Both with their default settings, 8 schedulers.
 - A 4-core x86 laptop-class CPU, 12 GB RAM, NVMe, Linux. Nothing else was running on purpose, and the two systems took turns.
-- The message and sleep tests are the median of 5 runs, the memory test of 3. Each run has 4,000 sleeps, so its p99.9 rests on 4 of them. For the large case it went from 43.3 to 52.4 ms in Agentica, and from 3.8 to 5.4 ms in the BEAM. Sleeps over 20 ms went from 41 to 45, and were always 0 in the BEAM.
-- The busy tasks do the same updates in both, with each language's own map and strings, so their speed is not only the collector's.
+- The message and sleep tests are the median of 5 runs, the memory test of 3. Each run has 4,000 sleeps, and the p99.9 here is the fourth longest of them. For the large case it went from 43.3 to 52.4 ms in Agentica, and from 3.8 to 5.4 ms in the BEAM. Sleeps over 20 ms went from 41 to 45, and were always 0 in the BEAM.
+- The busy tasks do the same updates in both, with each language's own map and strings, so their speed is not only the collector's. The sleeper keeps its times in a list in both; adding one copies a small part of the list in Agentica and makes one cell in Erlang.
 - These are small programs, one per question. They say how each model behaves, not which VM is faster for your program.
 
 The programs: [send.agc](send.agc) and [send.erl](send.erl), [tick.agc](tick.agc) and [tick.erl](tick.erl), [park.agc](park.agc) and [park.erl](park.erl).
