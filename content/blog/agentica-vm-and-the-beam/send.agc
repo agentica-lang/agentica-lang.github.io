@@ -9,7 +9,7 @@ def echo(p: Pair) -> Int
   while n < p.rounds
     case p.ping.recv(60000)
       ok(v) ->
-        _ = p.pong.send(v.size, 60000)
+        _ = p.pong.send(v[0], 60000)
         n += 1
       error(_) -> return -1
     end
@@ -18,7 +18,7 @@ def echo(p: Pair) -> Int
 end
 
 def run(size: Int, rounds: Int) -> Void
-  data = (0...size).to_a.map do |i| i end
+  data = (0...size).to_a.map do |i| i + 1 end
   p = Pair(ping: Channel.new(1), pong: Channel.new(1), rounds: rounds)
   worker = Task.spawn(&echo, p)
   total = 0

@@ -1,6 +1,6 @@
 -module(park).
 -export([main/1]).
-wait(C) -> atomics:add(C, 1, 1), receive go -> ok end.
+wait(C) -> atomics:add(C, 1, 1), receive go -> ok after 600000 -> ok end.
 until(C, N) -> case atomics:get(C, 1) of N -> ok; _ -> timer:sleep(5), until(C, N) end.
 main([N0]) ->
     N = list_to_integer(N0), C = atomics:new(1, []),

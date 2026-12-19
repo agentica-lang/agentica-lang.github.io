@@ -12,7 +12,7 @@
 <defs><marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a" d="M0,0L8,4L0,8Z"/></marker><marker id="me" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="e" d="M0,0L8,4L0,8Z"/></marker></defs>
 <rect class="bg" x="0.5" y="0.5" width="719" height="203" rx="8" />
 <text class="t h" x="24" y="34" text-anchor="start">Memory of one task that waits</text>
-<text class="m" x="24" y="56" text-anchor="start">KiB of resident memory for each extra task; lower is better.</text>
+<text class="m" x="24" y="56" text-anchor="start">Extra resident memory for each extra task in this test; lower is better.</text>
 <rect class="a" x="24" y="72" width="14" height="14" rx="3" />
 <text class="t" x="44" y="84" text-anchor="start">Agentica</text>
 <rect class="e" x="124" y="72" width="14" height="14" rx="3" />

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" width="720" height="414" role="img" aria-labelledby="t d">
-<title id="t">Send a list to another task and get a reply</title><desc id="d">Time of one round trip by the length of the list, log scales. Agentica stays near 1.1 microseconds from 1 to 100,000 numbers. The BEAM goes from 0.8 microseconds with 1 number to 1.4, 5.4, 44 and 1,380 microseconds.</desc>
+<title id="t">Send a list to another task and get a reply</title><desc id="d">Time of one round trip by the length of the list, log scales. Agentica stays between 1.1 and 1.3 microseconds from 1 to 100,000 numbers. The BEAM goes from 1.0 microseconds with 1 number to 1.6, 5.8, 45 and 1,536 microseconds.</desc>
 <style>
  .bg{fill:#fff;stroke:#d8dee4}.t{fill:#1f2328}.m{fill:#59636e}.grid{stroke:#e6e9ed}.axis{stroke:#9aa3ad}
  .a{fill:#257de0}.e{fill:#f47230}.as{fill:#e4effc;stroke:#257de0}.es{fill:#feeee5;stroke:#f47230}.p{fill:#f6f8fa;stroke:#d8dee4}
@@ -32,22 +32,22 @@
 <text class="m s" x="484.0" y="372" text-anchor="middle">10,000</text>
 <text class="m s" x="584.0" y="372" text-anchor="middle">100,000</text>
 <text class="m s" x="334" y="396" text-anchor="middle">numbers in the list</text>
-<polyline class="el" stroke-width="2.5" points="84.0,302.3 284.0,289.7 384.0,259.4 484.0,211.6 584.0,133.1"/>
-<circle class="e ring" cx="84.0" cy="302.3" r="5.5"><title>1 numbers: 0.81 µs</title></circle>
-<circle class="e ring" cx="284.0" cy="289.7" r="5.5"><title>100 numbers: 1.42 µs</title></circle>
-<circle class="e ring" cx="384.0" cy="259.4" r="5.5"><title>1,000 numbers: 5.36 µs</title></circle>
-<circle class="e ring" cx="484.0" cy="211.6" r="5.5"><title>10,000 numbers: 43.87 µs</title></circle>
-<circle class="e ring" cx="584.0" cy="133.1" r="5.5"><title>100,000 numbers: 1,380.19 µs</title></circle>
-<polyline class="al" stroke-width="2.5" points="84.0,296.0 284.0,295.8 384.0,296.0 484.0,295.3 584.0,294.6"/>
-<circle class="a ring" cx="84.0" cy="296.0" r="5.5"><title>1 numbers: 1.07 µs</title></circle>
-<circle class="a ring" cx="284.0" cy="295.8" r="5.5"><title>100 numbers: 1.08 µs</title></circle>
-<circle class="a ring" cx="384.0" cy="296.0" r="5.5"><title>1,000 numbers: 1.07 µs</title></circle>
-<circle class="a ring" cx="484.0" cy="295.3" r="5.5"><title>10,000 numbers: 1.11 µs</title></circle>
-<circle class="a ring" cx="584.0" cy="294.6" r="5.5"><title>100,000 numbers: 1.14 µs</title></circle>
-<text class="t b" x="598" y="131.1" text-anchor="start">BEAM</text>
-<text class="t" x="598" y="149.1" text-anchor="start">1.38 ms</text>
-<text class="t b" x="598" y="292.6" text-anchor="start">Agentica</text>
-<text class="t" x="598" y="310.6" text-anchor="start">1.1 µs</text>
-<text class="t s" x="472.0" y="203.5" text-anchor="end">44 µs</text>
-<text class="t s" x="372.0" y="251.4" text-anchor="end">5.4 µs</text>
+<polyline class="el" stroke-width="2.5" points="84.0,296.8 284.0,286.9 384.0,257.5 484.0,210.9 584.0,130.6"/>
+<circle class="e ring" cx="84.0" cy="296.8" r="5.5"><title>1 numbers: 1.04 µs</title></circle>
+<circle class="e ring" cx="284.0" cy="286.9" r="5.5"><title>100 numbers: 1.60 µs</title></circle>
+<circle class="e ring" cx="384.0" cy="257.5" r="5.5"><title>1,000 numbers: 5.82 µs</title></circle>
+<circle class="e ring" cx="484.0" cy="210.9" r="5.5"><title>10,000 numbers: 45.08 µs</title></circle>
+<circle class="e ring" cx="584.0" cy="130.6" r="5.5"><title>100,000 numbers: 1,535.70 µs</title></circle>
+<polyline class="al" stroke-width="2.5" points="84.0,292.5 284.0,294.6 384.0,295.2 484.0,291.8 584.0,291.4"/>
+<circle class="a ring" cx="84.0" cy="292.5" r="5.5"><title>1 numbers: 1.25 µs</title></circle>
+<circle class="a ring" cx="284.0" cy="294.6" r="5.5"><title>100 numbers: 1.14 µs</title></circle>
+<circle class="a ring" cx="384.0" cy="295.2" r="5.5"><title>1,000 numbers: 1.11 µs</title></circle>
+<circle class="a ring" cx="484.0" cy="291.8" r="5.5"><title>10,000 numbers: 1.29 µs</title></circle>
+<circle class="a ring" cx="584.0" cy="291.4" r="5.5"><title>100,000 numbers: 1.31 µs</title></circle>
+<text class="t b" x="598" y="128.6" text-anchor="start">BEAM</text>
+<text class="t" x="598" y="146.6" text-anchor="start">1.54 ms</text>
+<text class="t b" x="598" y="289.4" text-anchor="start">Agentica</text>
+<text class="t" x="598" y="307.4" text-anchor="start">1.3 µs</text>
+<text class="t s" x="472.0" y="203.5" text-anchor="end">45 µs</text>
+<text class="t s" x="372.0" y="251.4" text-anchor="end">5.8 µs</text>
 </svg>

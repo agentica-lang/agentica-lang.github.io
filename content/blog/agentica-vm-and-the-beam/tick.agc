@@ -6,6 +6,9 @@ def churn(size: Int) -> Int
     state = state.put(i, "value-#{i}")
   end
   _ = FLAGS.add("ready", 1)
+  while !FLAGS.has_key?("go")
+    Task.sleep(1)
+  end
   i = 0
   while !FLAGS.has_key?("stop")
     for _ in 1..1000
@@ -13,7 +16,12 @@ def churn(size: Int) -> Int
       i += 1
     end
   end
-  i + state.size
+  # The map keeps its size: this reads it so that it stays in use.
+  if state.size == size
+    i
+  else
+    0
+  end
 end
 
 def main() -> Void
@@ -24,6 +32,7 @@ def main() -> Void
     Task.sleep(5)
   end
   begun = Time.monotonic_ns
+  FLAGS.put("go", 1)
   seen: List[Int] = []
   for _ in 1..4000
     start = Time.monotonic_ns
@@ -34,5 +43,6 @@ def main() -> Void
   ops = tasks.map do |t| Task.await(t) end
   ms = (Time.monotonic_ns - begun) / 1000000
   sorted = seen.sort
-  puts("p50=#{sorted[2000] / 1000} p99=#{sorted[3960] / 1000} p999=#{sorted[3996] / 1000} max=#{sorted[3999] / 1000} kops=#{ops.sum / ms}")
+  long = seen.count { |ns| ns > 20000000 }
+  puts("p50=#{sorted[2000] / 1000} p99=#{sorted[3960] / 1000} p999=#{sorted[3996] / 1000} max=#{sorted[3999] / 1000} over20ms=#{long} kops=#{ops.sum / ms} ms=#{ms}")
 end

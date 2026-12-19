@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332" role="img" aria-labelledby="t d">
-<title id="t">How long a 1 ms sleep takes</title><desc id="d">Idle: Agentica 2.8 ms, BEAM 2.7 ms. Next to three busy tasks with 1,000 entries each: 4.3 and 2.5 ms. With 200,000 entries each: 49.7 and 4.1 ms.</desc>
+<title id="t">How long a 1 ms sleep takes</title><desc id="d">Idle: Agentica 2.7 ms, BEAM 2.4 ms. Next to three busy tasks with 1,000 entries each: 5.6 and 2.8 ms. With 200,000 entries each: 44.3 and 4.9 ms.</desc>
 <style>
  .bg{fill:#fff;stroke:#d8dee4}.t{fill:#1f2328}.m{fill:#59636e}.grid{stroke:#e6e9ed}.axis{stroke:#9aa3ad}
  .a{fill:#257de0}.e{fill:#f47230}.as{fill:#e4effc;stroke:#257de0}.es{fill:#feeee5;stroke:#f47230}.p{fill:#f6f8fa;stroke:#d8dee4}
@@ -31,20 +31,20 @@
 <text class="m s" x="595.8" y="316" text-anchor="middle">50</text>
 <text class="t" x="24" y="130" text-anchor="start">Nothing else runs</text>
 <text class="m s" x="24" y="148" text-anchor="start"></text>
-<path class="a" d="M214,112h17.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-17.4z"/>
-<text class="t" x="243.4" y="127" text-anchor="start">2.8 ms</text>
-<path class="e" d="M214,134h16.6a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-16.6z"/>
-<text class="t" x="242.6" y="149" text-anchor="start">2.7 ms</text>
+<path class="a" d="M214,112h16.6a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-16.6z"/>
+<text class="t" x="242.6" y="127" text-anchor="start">2.7 ms</text>
+<path class="e" d="M214,134h14.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-14.3z"/>
+<text class="t" x="240.3" y="149" text-anchor="start">2.4 ms</text>
 <text class="t" x="24" y="194" text-anchor="start">3 busy tasks</text>
 <text class="m s" x="24" y="212" text-anchor="start">1,000 entries each</text>
-<path class="a" d="M214,176h28.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-28.8z"/>
-<text class="t" x="254.8" y="191" text-anchor="start">4.3 ms</text>
-<path class="e" d="M214,198h15.1a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-15.1z"/>
-<text class="t" x="241.1" y="213" text-anchor="start">2.5 ms</text>
+<path class="a" d="M214,176h38.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-38.8z"/>
+<text class="t" x="264.8" y="191" text-anchor="start">5.6 ms</text>
+<path class="e" d="M214,198h17.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-17.4z"/>
+<text class="t" x="243.4" y="213" text-anchor="start">2.8 ms</text>
 <text class="t" x="24" y="258" text-anchor="start">3 busy tasks</text>
 <text class="m s" x="24" y="276" text-anchor="start">200,000 entries each</text>
-<path class="a" d="M214,240h375.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-375.5z"/>
-<text class="t" x="601.5" y="255" text-anchor="start">49.7 ms</text>
-<path class="e" d="M214,262h27.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-27.3z"/>
-<text class="t" x="253.3" y="277" text-anchor="start">4.1 ms</text>
+<path class="a" d="M214,240h334.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-334.3z"/>
+<text class="t" x="560.3" y="255" text-anchor="start">44.3 ms</text>
+<path class="e" d="M214,262h33.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-33.4z"/>
+<text class="t" x="259.4" y="277" text-anchor="start">4.9 ms</text>
 </svg>

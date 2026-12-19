@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436" role="img" aria-labelledby="t d">
-<title id="t">Who waits for a collection</title><desc id="d">Four schedulers in each system. In Agentica, emptying the young memory of a task stops only that task, and a collection of the shared heap stops all four schedulers. In the BEAM a collection stops only the process that is collected, also when its heap is large.</desc>
+<title id="t">Who waits for a collection</title><desc id="d">Four schedulers in each system. In Agentica, emptying the young memory of a task stops only that task, and a collection of the shared heap stops all four schedulers. In the BEAM a collection takes one scheduler, also when the heap is large, and the other three go on.</desc>
 <style>
  .bg{fill:#fff;stroke:#d8dee4}.t{fill:#1f2328}.m{fill:#59636e}.grid{stroke:#e6e9ed}.axis{stroke:#9aa3ad}
  .a{fill:#257de0}.e{fill:#f47230}.as{fill:#e4effc;stroke:#257de0}.es{fill:#feeee5;stroke:#f47230}.p{fill:#f6f8fa;stroke:#d8dee4}
