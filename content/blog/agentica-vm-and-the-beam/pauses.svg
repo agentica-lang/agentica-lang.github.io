@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436" role="img" aria-labelledby="t d">
+<title id="t">Who waits for a collection</title><desc id="d">Four schedulers in each system. In Agentica, emptying the young memory of a task stops only that task, and a collection of the shared heap stops all four schedulers. In the BEAM a collection takes one scheduler, also when the heap is large, and the other three go on.</desc>
+<style>
+ .bg{fill:#fff;stroke:#d8dee4}.t{fill:#1f2328}.m{fill:#59636e}.grid{stroke:#e6e9ed}.axis{stroke:#9aa3ad}
+ .a{fill:#257de0}.e{fill:#f47230}.as{fill:#e4effc;stroke:#257de0}.es{fill:#feeee5;stroke:#f47230}.p{fill:#f6f8fa;stroke:#d8dee4}
+ .al{stroke:#257de0;fill:none}.el{stroke:#f47230;fill:none}.ring{stroke:#fff;stroke-width:2}.lane{stroke:#d8dee4;stroke-width:14;stroke-linecap:round}
+ @media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:#2d333b}.t{fill:#e6edf3}.m{fill:#9198a1}.grid{stroke:#2a2f36}.axis{stroke:#5a626b}
+ .a{fill:#338ced}.e{fill:#e76624}.as{fill:#14283f;stroke:#338ced}.es{fill:#3a2116;stroke:#e76624}.p{fill:#20242a;stroke:#2d333b}
+ .al{stroke:#338ced}.el{stroke:#e76624}.ring{stroke:#191919}.lane{stroke:#2d333b}}
+ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}.h{font-size:18px;font-weight:600}.b{font-weight:600}.s{font-size:13px}
+</style>
+<defs><marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a" d="M0,0L8,4L0,8Z"/></marker><marker id="me" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="e" d="M0,0L8,4L0,8Z"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="719" height="435" rx="8" />
+<text class="t h" x="24" y="34" text-anchor="start">Who waits for a collection</text>
+<text class="m" x="24" y="56" text-anchor="start">A sketch, not to scale. Each row is one scheduler.</text>
+<text class="t b" x="24" y="84" text-anchor="start">Agentica</text>
+<line class="lane" x1="122" y1="106" x2="684" y2="106"/>
+<text class="m s" x="24" y="111" text-anchor="start">scheduler 1</text>
+<line class="lane" x1="122" y1="134" x2="684" y2="134"/>
+<text class="m s" x="24" y="139" text-anchor="start">scheduler 2</text>
+<line class="lane" x1="122" y1="162" x2="684" y2="162"/>
+<text class="m s" x="24" y="167" text-anchor="start">scheduler 3</text>
+<line class="lane" x1="122" y1="190" x2="684" y2="190"/>
+<text class="m s" x="24" y="195" text-anchor="start">scheduler 4</text>
+<text class="t b" x="24" y="252" text-anchor="start">BEAM</text>
+<line class="lane" x1="122" y1="274" x2="684" y2="274"/>
+<text class="m s" x="24" y="279" text-anchor="start">scheduler 1</text>
+<line class="lane" x1="122" y1="302" x2="684" y2="302"/>
+<text class="m s" x="24" y="307" text-anchor="start">scheduler 2</text>
+<line class="lane" x1="122" y1="330" x2="684" y2="330"/>
+<text class="m s" x="24" y="335" text-anchor="start">scheduler 3</text>
+<line class="lane" x1="122" y1="358" x2="684" y2="358"/>
+<text class="m s" x="24" y="363" text-anchor="start">scheduler 4</text>
+<rect class="a" x="170" y="99" width="12" height="14" rx="3" />
+<rect class="a" x="290" y="127" width="12" height="14" rx="3" />
+<rect class="a" x="215" y="155" width="12" height="14" rx="3" />
+<rect class="a" x="360" y="183" width="12" height="14" rx="3" />
+<rect class="a" x="330" y="99" width="12" height="14" rx="3" />
+<rect class="a" x="590" y="155" width="12" height="14" rx="3" />
+<rect class="a" x="620" y="127" width="12" height="14" rx="3" />
+<rect class="a" x="430" y="94" width="66" height="112" rx="6" />
+<text class="t s" x="510" y="88" text-anchor="start">shared heap: every row stops</text>
+<rect class="e" x="170" y="267" width="16" height="14" rx="3" />
+<rect class="e" x="260" y="295" width="16" height="14" rx="3" />
+<rect class="e" x="210" y="323" width="16" height="14" rx="3" />
+<rect class="e" x="330" y="351" width="16" height="14" rx="3" />
+<rect class="e" x="370" y="267" width="16" height="14" rx="3" />
+<rect class="e" x="430" y="295" width="120" height="14" rx="3" />
+<rect class="e" x="600" y="351" width="16" height="14" rx="3" />
+<rect class="e" x="480" y="323" width="16" height="14" rx="3" />
+<text class="t s" x="418" y="246" text-anchor="start">one large heap: one row waits</text>
+<rect class="a" x="24" y="384" width="14" height="14" rx="3" />
+<text class="m s" x="44" y="396" text-anchor="start">Agentica: young memory emptied (short), shared heap collected (tall)</text>
+<rect class="e" x="24" y="406" width="14" height="14" rx="3" />
+<text class="m s" x="44" y="418" text-anchor="start">BEAM: one process collected</text>
+</svg>
