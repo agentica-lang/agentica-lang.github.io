@@ -1,7 +1,7 @@
 ---
 title: "Agentica in 81 days: from the first commit to 0.47 beta"
 description: "A timeline of Agentica, the statically typed language for AI agents and humans: from its first commit on October 1 to the 0.47 beta, 81 days later."
-date: 2026-12-20T16:00:00Z
+date: 2026-12-20T14:30:00Z
 draft: false
 imageAlt: "From zero to a complete language in 81 days: 7,819 commits, 68 stable releases, one binary"
 build:
