@@ -1,0 +1,50 @@
+.timeline {
+  container-type: inline-size;
+  margin: 2rem 0;
+  padding: 2.5rem clamp(1rem, 4%, 2.25rem);
+  border: 1px solid #262c37;
+  border-radius: 20px;
+  background: #0f1217 radial-gradient(700px 380px at 50% -120px, rgba(229, 72, 77, 0.22), transparent 70%);
+  color: #f3f5f8;
+}
+.timeline ul, .timeline ol { margin: 0; padding: 0; list-style: none; }
+/* .content: these must win over the list spacing of the theme. */
+.content .timeline .tl-stats li, .content .timeline .tl-topics li { margin: 0; }
+.timeline .tl-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.timeline .tl-stats li { display: flex; flex-direction: column; padding: 1rem 1.15rem; border: 1px solid #262c37; border-radius: 16px; background: #161a21; }
+.timeline .tl-stats strong { font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.02em; }
+.timeline .tl-stats span { color: #a6afbc; font-size: 0.82rem; }
+.timeline .tl-line { position: relative; margin-top: 2.5rem; }
+.timeline .tl-line::before { content: ""; position: absolute; top: 0.75rem; bottom: 0; left: 8px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #e5484d 0%, #ff8a57 60%, #ffc266 100%); opacity: 0.75; }
+.timeline .tl-red { --tl: #ff7a80; --tl-soft: rgba(255, 90, 100, 0.14); --tl-edge: rgba(255, 90, 100, 0.35); }
+.timeline .tl-orange { --tl: #ff9466; --tl-soft: rgba(255, 140, 90, 0.14); --tl-edge: rgba(255, 140, 90, 0.35); }
+.timeline .tl-amber { --tl: #ffc266; --tl-soft: rgba(255, 190, 90, 0.14); --tl-edge: rgba(255, 190, 90, 0.35); }
+.timeline section + section { margin-top: 2.5rem; }
+.timeline h2 { position: relative; width: fit-content; margin: 0 0 1.5rem; padding: 0.5rem 1rem; border: 1px solid var(--tl-edge); border-radius: 999px; background: #0f1217; color: var(--tl); font: 600 0.75rem/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.timeline ol > li { position: relative; padding-left: 2.25rem; }
+.content .timeline ol > li + li { margin-top: 1.25rem; }
+.timeline ol > li::before { content: ""; position: absolute; z-index: 1; top: 2.1rem; left: 1px; width: 16px; height: 16px; box-sizing: border-box; border: 3px solid var(--tl); border-radius: 50%; background: #0f1217; box-shadow: 0 0 0 6px var(--tl-soft), 0 0 22px var(--tl-edge); }
+.timeline ol > li::after { content: ""; position: absolute; top: calc(2.1rem + 7px); left: 17px; width: calc(2.25rem - 17px); height: 1px; background: var(--tl-edge); }
+.timeline .tl-card { padding: 1.35rem 1.4rem; border: 1px solid #262c37; border-radius: 18px; background: #161a21; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8); }
+.timeline .tl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.timeline .tl-tag { padding: 0.25rem 0.6rem; border: 1px solid var(--tl-edge); border-radius: 8px; background: var(--tl-soft); color: var(--tl); font: 600 0.8rem/1.4 var(--mono); text-decoration: none; }
+.timeline a.tl-tag:hover, .timeline a.tl-tag:focus-visible { border-color: var(--tl); text-decoration: underline; }
+.timeline .tl-date { color: #a6afbc; font-size: 0.82rem; }
+.timeline .tl-top svg { box-sizing: border-box; width: 40px; height: 40px; margin-left: auto; padding: 10px; border-radius: 12px; background: var(--tl-soft); color: var(--tl); }
+.timeline h3 { margin: 0.75rem 0 0.5rem; color: #f3f5f8; font-size: 1.25rem; letter-spacing: -0.01em; }
+.timeline p { margin: 0 0 0.85rem; color: #b3bbc7; font-size: 0.92rem; line-height: 1.55; }
+.timeline code { padding: 0.1em 0.35em; border: 0; border-radius: 5px; background: #232934; color: #f3f5f8; }
+.timeline .tl-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.timeline .tl-topics li { padding: 0.15rem 0.6rem; border: 1px solid #2d3440; border-radius: 999px; color: #c4cad3; font: 500 0.72rem/1.5 var(--mono); }
+@container (min-width: 42rem) {
+  .timeline .tl-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .timeline .tl-line::before { left: calc(50% - 1px); }
+  .timeline h2 { margin-inline: auto; }
+  .timeline ol > li { width: 50%; box-sizing: border-box; padding: 0 2.25rem 0 0; }
+  .content .timeline ol > li + li { margin-top: -3.5rem; }
+  .timeline ol > li::before { right: -8px; left: auto; }
+  .timeline ol > li::after { right: 8px; left: auto; width: calc(2.25rem - 8px); }
+  .timeline ol > li.tl-right { margin-left: 50%; padding: 0 0 0 2.25rem; }
+  .timeline ol > li.tl-right::before { right: auto; left: -8px; }
+  .timeline ol > li.tl-right::after { right: auto; left: 8px; }
+}

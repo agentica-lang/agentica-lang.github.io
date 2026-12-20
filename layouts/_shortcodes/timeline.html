@@ -1,0 +1,34 @@
+{{- /* A timeline from a YAML file of the page bundle: stats, then months with their events. It keeps its dark look in both themes. */ -}}
+{{- $file := .Page.Resources.Get (.Get 0) -}}
+{{- if not $file }}{{ errorf "timeline: no resource %q in %s" (.Get 0) .Page.File.Path }}{{ end -}}
+{{- $data := $file | transform.Unmarshal -}}
+{{- $css := resources.Get "css/timeline.css" | minify }}
+<style>{{ $css.Content | safeCSS }}</style>
+<div class="timeline">
+<ul class="tl-stats">
+{{- range $data.stats }}
+<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>
+{{- end }}
+</ul>
+<div class="tl-line">
+{{- $right := false }}
+{{- range $data.months }}
+<section class="tl-{{ .color }}">
+<h2 id="{{ .name | anchorize }}">{{ .name }}</h2>
+<ol>
+{{- range .events }}
+<li{{ if $right }} class="tl-right"{{ end }}>
+{{- $right = not $right }}
+<div class="tl-card">
+<div class="tl-top">{{ with .url }}<a class="tl-tag" href="{{ . }}">{{ else }}<span class="tl-tag">{{ end }}{{ .tag }}{{ if .url }}</a>{{ else }}</span>{{ end }}<span class="tl-date">{{ .date }}</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ .icon | safeHTML }}</svg></div>
+<h3>{{ .title }}</h3>
+<p>{{ .text | markdownify }}</p>
+<ul class="tl-topics">{{ range .topics }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+</li>
+{{- end }}
+</ol>
+</section>
+{{- end }}
+</div>
+</div>

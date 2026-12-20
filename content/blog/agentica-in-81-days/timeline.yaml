@@ -1,0 +1,111 @@
+stats:
+  - { value: "7,819", label: commits }
+  - { value: "68", label: stable releases }
+  - { value: "81", label: days of development }
+  - { value: "1", label: "binary: compiler + VM" }
+months:
+  - name: October 2026
+    color: red
+    events:
+      - tag: Day 1
+        date: Oct 1
+        title: Agentica is born
+        icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'
+        text: The lexer, the parser with its AST, name resolution and the type checker land in a single day, phases 1 to 5 of the plan.
+        topics: [Compiler, Static types]
+      - tag: v0.1.0
+        date: Oct 4
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.1.0
+        title: The first release
+        icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'
+        text: An interpreter, then written in Racket, with a command line to run, check and inspect programs. Stable diagnostic codes, machine-readable output, execution budgets, tasks and networking are there from the start.
+        topics: [CLI, Diagnostics, HTTP]
+      - tag: Aurora VM
+        date: Oct 10–11
+        title: A bytecode VM in C
+        icon: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>'
+        text: The virtual machine is designed and built in C on the Boehm garbage collector. It builds on Linux, macOS and Windows within its first two days.
+        topics: [C, Bytecode, GC]
+      - tag: v0.4.0
+        date: Oct 16
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.4.0
+        title: Self-hosted, in one binary
+        icon: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><polyline points="21 3 21 8 16 8"/><polyline points="3 21 3 16 8 16"/>'
+        text: One Linux executable holds the compiler, the VM and the standard library. The bootstrap no longer needs Racket, and it checks that the compiler reproduces itself.
+        topics: [Self-hosting, Bootstrap]
+      - tag: v0.5 → 0.8
+        date: Oct 21
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.8.0
+        title: Tools made for agents
+        icon: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><path d="M9 14h.01M15 14h.01"/>'
+        text: Packages come from git and are pinned in `agentica.lock`. `doc`, `outline`, `type-at`, `symbol` and `refs` let an agent find its way around the code without reading every file.
+        topics: [Packages, --json, Agents]
+      - tag: v0.10.0
+        date: Oct 25
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.10.0
+        title: JIT and FFI
+        icon: '<polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>'
+        text: An experimental, opt-in JIT compiles hot loops to x86-64 machine code. `extern` blocks take C structs by value, and a package can pin its native libraries, with DuckDB as the example.
+        topics: [JIT x86-64, FFI]
+      - tag: v0.13 → 0.14
+        date: Oct 27–28
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.14.0
+        title: Generics and shared tables
+        icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
+        text: Structs and functions become generic, with the type argument inferred (`struct Box[T]`). `ATS` tables let many tasks update the same counters and caches.
+        topics: [Generics, Concurrency]
+  - name: November 2026
+    color: orange
+    events:
+      - tag: v0.20 → 0.22
+        date: Nov 1–2
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.22.0
+        title: The whole web
+        icon: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>'
+        text: '`HTTP.serve` puts pages, streamed files, uploads and WebSockets on one port. Regular expressions run in linear time, with RE2 syntax and `/pattern/` literals.'
+        topics: [WebSockets, RE2 regex]
+      - tag: v0.26.0
+        date: Nov 7
+        url: https://github.com/agentica-lang/agentica/releases/tag/0.26.0
+        title: Native modules
+        icon: '<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>'
+        text: '`extern module` calls C written for Agentica, with Agentica types. A `compute def` runs on the compute pool, and the module frees its own resources.'
+        topics: [Native C, Compute pool]
+      - tag: v0.32 → 0.34
+        date: Nov 15–17
+        url: /blog/agentica-0-34-0/
+        title: Actors, a REPL and prebuilt modules
+        icon: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8 8l3 7M16 8l-3 7M9 6h6"/>'
+        text: An actor call splits into `send` and `await`, and a process can run on a pseudo-terminal. The REPL keeps its session and answers agents in `--json`. Native modules can ship prebuilt, so installing one needs no C compiler.
+        topics: [Actors, REPL]
+      - tag: v0.38.0
+        date: Nov 25
+        url: /blog/agentica-0-38-0/
+        title: Every number type
+        icon: '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'
+        text: '`Int8` to `Int32`, `UInt8` to `UInt64` and an IEEE 754 `Float32` join the family. Literals take their type from their place, and conversions check the range.'
+        topics: [Number types]
+  - name: December 2026
+    color: amber
+    events:
+      - tag: v0.44.0
+        date: Dec 11–14
+        url: /blog/agentica-0-44-0/
+        title: Host modules and a lighter server
+        icon: '<path d="M3 3v18h18"/><path d="M7 7l5 6 3-3 5 6"/>'
+        text: A program can declare functions that the VM hosting it provides. With young memory on, still an option then, an HTTP server with 64 keep-alive clients peaks at about 40 MB instead of 280 MB.
+        topics: [Embedding, Performance]
+      - tag: v0.45.0
+        date: Dec 15
+        url: /blog/agentica-0-45-0/
+        title: Metaprogramming with comptime
+        icon: '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M12.2 6.2L11 5"/><path d="M3 21l9-9"/>'
+        text: '`comptime for` walks the fields of a struct with their exact types, `comptime if` picks a branch per field, and `T.build` makes a struct one field at a time.'
+        topics: [comptime, Metaprogramming]
+      - tag: v0.47 beta
+        date: Dec 20
+        url: /blog/agentica-0-47-0-beta-1/
+        title: The collector, under control
+        icon: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/>'
+        text: The new `GC` module brings `GC.start` and `GC.stat`, and an option gives free memory back to the system after a peak.
+        topics: [GC, Memory]
