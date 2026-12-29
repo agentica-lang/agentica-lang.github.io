@@ -6,7 +6,7 @@ draft: false
 tags: [release]
 ---
 
-Agentica 0.51.0 is out. You can mark a function of numbers and have it compiled to machine code, and `agentica build --exe` now works on macOS too. The full list is in the [changelog](https://github.com/agentica-lang/agentica/blob/0.51.0/CHANGELOG.md#0510---2026-12-29), and the downloads are on the [release page](https://github.com/agentica-lang/agentica/releases/tag/0.51.0). The download for macOS on arm64 is not there yet; it will be added later.
+Agentica 0.51.0 is out. You can mark a function of numbers and have it compiled to machine code, and `agentica build --exe` now works on macOS too. The full list is in the [changelog](https://github.com/agentica-lang/agentica/blob/0.51.0/CHANGELOG.md#0510---2026-12-29), and the downloads are on the [release page](https://github.com/agentica-lang/agentica/releases/tag/0.51.0).
 
 **If you use Agentica on Windows, update.** This version fixes a [security problem](#security) of `Path.remove`. There are no breaking changes in the language, but two limits are [stricter](#stricter-limits).
 
